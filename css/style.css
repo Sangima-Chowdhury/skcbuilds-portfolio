@@ -279,12 +279,14 @@ button.btn {
 
 /* Work section: project cards, one column on phones */
 .work,
-.about {
+.about,
+.contact {
     margin-top: 28px;
 }
 
 .work h2,
-.about h2 {
+.about h2,
+.contact h2 {
     margin: 0 0 8px;
     font-size: clamp(1.5rem, 4vw, 2rem);
 }
