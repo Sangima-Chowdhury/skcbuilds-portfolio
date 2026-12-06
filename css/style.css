@@ -204,3 +204,30 @@ footer {
     background: var(--pink);
     border-color: var(--pink);
 }
+
+/* Hero layout: stacked on phones, side by side from 800px wide */
+.hero {
+    display: grid;
+    gap: 28px;
+}
+
+.hero-photo {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--violet);
+    border-radius: 20px;
+}
+
+@media (min-width: 800px) {
+    .hero {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+    }
+}
