@@ -619,3 +619,112 @@ button.btn {
         animation: none;
     }
 }
+
+/* Phone screens, cards and tab bar */
+.ph-screen {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+}
+
+.ph-screen[hidden] {
+    display: none;
+}
+
+.ph-card {
+    margin: 0 12px;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    text-align: center;
+}
+
+.ph-card p {
+    margin: 0 0 4px;
+}
+
+.ph-big {
+    font-size: 2.2rem;
+    line-height: 1.1;
+}
+
+.ph-num {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.ph-small {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.ph-cta {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--brand);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Map screen: a grid of lines with a border and rounded corners */
+.ph-map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    margin: 0 12px 8px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background-color: var(--off);
+    background-image: linear-gradient(var(--line) 2px, transparent 2px), linear-gradient(90deg, var(--line) 2px, transparent 2px);
+    background-size: 36px 36px;
+    font-size: 2rem;
+}
+
+.ph-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: auto;
+    padding: 6px 0 10px;
+    border-top: 1.5px solid var(--line);
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.ph-tabs button {
+    padding: 2px 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.ph-tabs small {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.ph-tabs button[aria-current="page"] {
+    background: var(--off);
+}
+
+.ph-tabs button[aria-current="page"] small {
+    color: var(--ink);
+}
+
+/* Show a focus ring on the CTA button and tab buttons when they are focused via the keyboard. */
+.ph-cta:focus-visible,
+.ph-tabs button:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 2px;
+}

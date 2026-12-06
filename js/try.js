@@ -69,10 +69,16 @@
         return;
     }
 
+    var menuList = document.getElementById("ph-menu");
+    var screens = phone.querySelectorAll(".ph-screen");
+    var tabs = phone.querySelectorAll(".ph-tabs button");
+    var callMsg = document.getElementById("ph-callmsg");
+    var dirMsg = document.getElementById("ph-dirmsg");
+
     function money(amount) {
         return "£" + amount.toFixed(2);
     }
-
+    // Create a list item for a menu item, with the emoji, name, note, and price
     function makeItem(item) {
         var row = document.createElement("li");
         row.className = "item";
@@ -98,7 +104,37 @@
         row.appendChild(price);
         return row;
     }
-    // Render the phone with the selected shop type and colour
+    // Show the selected screen and update the tabs to indicate which one is current
+    function go(name) {
+        Array.prototype.forEach.call(screens, function (screen) {
+            screen.hidden = screen.getAttribute("data-screen") !== name;
+        });
+        Array.prototype.forEach.call(tabs, function (tab) {
+            if (tab.getAttribute("data-go") === name) {
+                tab.setAttribute("aria-current", "page");
+            } else {
+                tab.removeAttribute("aria-current");
+            }
+        });
+        callMsg.textContent = "";
+        dirMsg.textContent = "";
+    }
+    // Add event listeners to the tabs to call go() when they are clicked
+    Array.prototype.forEach.call(tabs, function (tab) {
+        tab.addEventListener("click", function () {
+            go(tab.getAttribute("data-go"));
+        });
+    });
+
+    document.getElementById("ph-callbtn").addEventListener("click", function () {
+        callMsg.textContent = "Calling... this is a demo, nothing is dialled.";
+    });
+
+    document.getElementById("ph-dirbtn").addEventListener("click", function () {
+        dirMsg.textContent = "Opening maps... this is a demo.";
+    });
+
+    // Render the phone with the selected shop and colour, and update the list of items and menu
     function render() {
         var kind = document.querySelector('input[name="kind"]:checked').value;
         var colour = document.querySelector('input[name="colour"]:checked').value;
@@ -106,14 +142,23 @@
 
         phone.style.setProperty("--brand", colour);
         document.getElementById("ph-name").textContent = shop.name;
+        document.getElementById("ph-callname").textContent = shop.name;
+        document.getElementById("ph-findname").textContent = shop.name;
         document.getElementById("ph-emoji").textContent = shop.emoji;
         document.getElementById("ph-tag").textContent = shop.tag;
         document.getElementById("ph-open").textContent = shop.open;
+        document.getElementById("ph-findopen").textContent = shop.open;
 
         list.textContent = "";
-        shop.menu.slice(0, 3).forEach(function (item) {
-            list.appendChild(makeItem(item));
+        menuList.textContent = "";
+        shop.menu.forEach(function (item, index) {
+            if (index < 3) {
+                list.appendChild(makeItem(item));
+            }
+            menuList.appendChild(makeItem(item));
         });
+
+        go("home");
     }
     // Add event listeners to the input elements to call render() when they change
     Array.prototype.forEach.call(picks, function (input) {

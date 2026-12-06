@@ -127,20 +127,56 @@
                         <div class="ph-notch" aria-hidden="true"></div>
                         <div class="ph-status" aria-hidden="true"><span>9:41</span><span>5G 100%</span></div>
                         <div class="ph-top" id="ph-name">Your Cafe</div>
-                        <div class="ph-hero">
-                            <span class="big" id="ph-emoji" aria-hidden="true">☕</span>
-                            <b id="ph-tag">Fresh coffee, made for you</b>
-                            <span class="open" id="ph-open">Open today 8am to 5pm</span>
+
+                        <div class="ph-screen" data-screen="home">
+                            <div class="ph-hero">
+                                <span class="big" id="ph-emoji" aria-hidden="true">☕</span>
+                                <b id="ph-tag">Fresh coffee, made for you</b>
+                                <span class="open" id="ph-open">Open today 8am to 5pm</span>
+                            </div>
+                            <p class="ph-h">Popular today</p>
+                            <ul class="ph-items" id="ph-items"></ul>
                         </div>
-                        <p class="ph-h">Popular today</p>
-                        <ul class="ph-items" id="ph-items">
-                            <li class="item"><span aria-hidden="true">☕</span><span class="nm">Latte<span>Hot or
-                                        iced</span></span><span class="pr">£3.20</span></li>
-                            <li class="item"><span aria-hidden="true">🥐</span><span class="nm">Croissant<span>Baked
-                                        this morning</span></span><span class="pr">£2.50</span></li>
-                            <li class="item"><span aria-hidden="true">🍰</span><span class="nm">Cake<span>Slice of the
-                                        day</span></span><span class="pr">£3.80</span></li>
-                        </ul>
+
+                        <div class="ph-screen" data-screen="menu" hidden>
+                            <p class="ph-h">Full menu</p>
+                            <ul class="ph-items" id="ph-menu"></ul>
+                        </div>
+
+                        <div class="ph-screen" data-screen="call" hidden>
+                            <p class="ph-h">Call us</p>
+                            <div class="ph-card">
+                                <p class="ph-big" aria-hidden="true">📞</p>
+                                <p><b id="ph-callname">Your Cafe</b></p>
+                                <p class="ph-num">020 7946 0000</p>
+                                <p class="ph-small">Example number</p>
+                                <button type="button" class="ph-cta" id="ph-callbtn">Call now</button>
+                                <p class="ph-small" id="ph-callmsg" role="status"></p>
+                            </div>
+                        </div>
+
+                        <div class="ph-screen" data-screen="find" hidden>
+                            <p class="ph-h">Find us</p>
+                            <div class="ph-map" aria-hidden="true"><span>📍</span></div>
+                            <div class="ph-card">
+                                <p><b id="ph-findname">Your Cafe</b></p>
+                                <p class="ph-small">1 Example Street, East London</p>
+                                <p class="ph-small" id="ph-findopen">Open today 8am to 5pm</p>
+                                <button type="button" class="ph-cta" id="ph-dirbtn">Get directions</button>
+                                <p class="ph-small" id="ph-dirmsg" role="status"></p>
+                            </div>
+                        </div>
+
+                        <div class="ph-tabs">
+                            <button type="button" data-go="home" aria-current="page"><span
+                                    aria-hidden="true">🏠</span><small>Home</small></button>
+                            <button type="button" data-go="menu"><span
+                                    aria-hidden="true">🍽️</span><small>Menu</small></button>
+                            <button type="button" data-go="call"><span
+                                    aria-hidden="true">📞</span><small>Call</small></button>
+                            <button type="button" data-go="find"><span aria-hidden="true">📍</span><small>Find
+                                    us</small></button>
+                        </div>
                     </div>
                     <p class="muted caption">An example. Yours would use your own name and photos.</p>
                 </div>
