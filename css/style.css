@@ -276,3 +276,29 @@ button.btn {
     outline: 3px solid var(--pink);
     outline-offset: 4px;
 }
+
+/* Work section: project cards, one column on phones */
+.work {
+    margin-top: 28px;
+}
+
+.work h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.work-grid {
+    display: grid;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.project h3 {
+    margin: 0 0 8px;
+}
+
+@media (min-width: 800px) {
+    .work-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
