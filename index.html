@@ -59,6 +59,89 @@
                 </figcaption>
             </figure>
         </section>
+
+        <!-- Try it: pick a shop and a colour, see an example phone website -->
+        <section class="card try" id="try" aria-labelledby="try-title">
+            <p class="label">// make_it_yours</p>
+            <h2 id="try-title">Tap your shop. See your website.</h2>
+            <p class="why">Most small shops have no website, and the ones that do often get charged a lot for every
+                little change. Technology should be for everyone, not only for people in Silicon Valley. These are my
+                neighbours, and this is who I build for.</p>
+
+            <div class="try-layout">
+                <div class="try-form">
+                    <fieldset class="kinds">
+                        <legend class="sr-only">Pick your kind of shop</legend>
+                        <label class="kind">
+                            <input type="radio" name="kind" value="cafe" checked>
+                            <span class="face"><span class="em" aria-hidden="true">☕</span>Cafe</span>
+                        </label>
+                        <label class="kind">
+                            <input type="radio" name="kind" value="bakery">
+                            <span class="face"><span class="em" aria-hidden="true">🧁</span>Bakery</span>
+                        </label>
+                        <label class="kind">
+                            <input type="radio" name="kind" value="salon">
+                            <span class="face"><span class="em" aria-hidden="true">💇</span>Salon</span>
+                        </label>
+                        <label class="kind">
+                            <input type="radio" name="kind" value="flowers">
+                            <span class="face"><span class="em" aria-hidden="true">💐</span>Flowers</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="dots">
+                        <legend class="sr-only">Pick a colour</legend>
+                        <label class="dot">
+                            <input type="radio" name="colour" value="#C4116A" checked>
+                            <span class="swatch swatch-pink"></span>
+                            <span class="sr-only">Pink</span>
+                        </label>
+                        <label class="dot">
+                            <input type="radio" name="colour" value="#5B2EE6">
+                            <span class="swatch swatch-purple"></span>
+                            <span class="sr-only">Purple</span>
+                        </label>
+                        <label class="dot">
+                            <input type="radio" name="colour" value="#0B7A75">
+                            <span class="swatch swatch-green"></span>
+                            <span class="sr-only">Green</span>
+                        </label>
+                        <label class="dot">
+                            <input type="radio" name="colour" value="#B54708">
+                            <span class="swatch swatch-orange"></span>
+                            <span class="sr-only">Orange</span>
+                        </label>
+                        <label class="dot">
+                            <input type="radio" name="colour" value="#1D4ED8">
+                            <span class="swatch swatch-blue"></span>
+                            <span class="sr-only">Blue</span>
+                        </label>
+                    </fieldset>
+                </div>
+
+                <div>
+                    <div class="phone" id="phone" role="group" aria-label="Example website on a phone">
+                        <div class="ph-top" id="ph-name">Your Cafe</div>
+                        <div class="ph-hero">
+                            <span class="big" id="ph-emoji" aria-hidden="true">☕</span>
+                            <b id="ph-tag">Fresh coffee, made for you</b>
+                            <span class="open" id="ph-open">Open today 8am to 5pm</span>
+                        </div>
+                        <p class="ph-h">Popular today</p>
+                        <ul class="ph-items" id="ph-items">
+                            <li class="item"><span aria-hidden="true">☕</span><span class="nm">Latte<span>Hot or
+                                        iced</span></span><span class="pr">£3.20</span></li>
+                            <li class="item"><span aria-hidden="true">🥐</span><span class="nm">Croissant<span>Baked
+                                        this morning</span></span><span class="pr">£2.50</span></li>
+                            <li class="item"><span aria-hidden="true">🍰</span><span class="nm">Cake<span>Slice of the
+                                        day</span></span><span class="pr">£3.80</span></li>
+                        </ul>
+                    </div>
+                    <p class="muted caption">An example. Yours would use your own name and photos.</p>
+                </div>
+            </div>
+        </section>
         <!-- Work: live projects I have built -->
         <section class="work" id="work" aria-labelledby="work-title">
             <h2 id="work-title">Things I have built</h2>
