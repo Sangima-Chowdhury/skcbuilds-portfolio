@@ -231,3 +231,13 @@ footer {
         align-items: center;
     }
 }
+
+/* Social links in the footer */
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
