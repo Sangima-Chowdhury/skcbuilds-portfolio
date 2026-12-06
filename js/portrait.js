@@ -1,7 +1,4 @@
-/* portrait.js: pixel effect for the hero portrait.
-   The photo starts as big pixel blocks. The visitor can switch to the clear photo.
-   If JavaScript fails, the sharp photo in the HTML stays visible. */
-
+/* portrait.js: pixelated portrait that turns sharp around the pointer. */
 (function () {
     "use strict";
 
@@ -9,28 +6,46 @@
     var canvas = document.getElementById("portrait-canvas");
     var toggle = document.getElementById("pixel-toggle");
 
-    /* Stop quietly if a part is missing or the browser has no canvas support */
-    if (!photo || !canvas || !toggle || !canvas.getContext) {
+    if (!photo || !canvas || !toggle) {
         return;
     }
+    // Constants for the size of the canvas, the number of blocks in the pixelated version, and the radius of the sharp area around the pointer.
+    var SIZE = 640;
+    var BLOCKS = 48;
+    var RADIUS = 110;
 
     var ctx = canvas.getContext("2d");
-    var SIZE = 640;          /* canvas is 640 x 640 pixels inside */
-    var BLOCKS = 48;         /* the picture is built from 48 x 48 big blocks */
+    var small = document.createElement("canvas");
+    small.width = BLOCKS;
+    small.height = BLOCKS;
+    var smallCtx = small.getContext("2d");
 
-    /* Draw the photo as big square blocks */
-    function drawPixelated() {
-        var small = document.createElement("canvas");
-        small.width = BLOCKS;
-        small.height = BLOCKS;
-        small.getContext("2d").drawImage(photo, 0, 0, BLOCKS, BLOCKS);
-        ctx.imageSmoothingEnabled = false;
+    function drawPixelated(x, y) {
+        smallCtx.drawImage(photo, 0, 0, BLOCKS, BLOCKS);
         ctx.clearRect(0, 0, SIZE, SIZE);
-        ctx.drawImage(small, 0, 0, BLOCKS, BLOCKS, 0, 0, SIZE, SIZE);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(small, 0, 0, SIZE, SIZE);
+
+        if (x !== undefined) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, RADIUS, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.imageSmoothingEnabled = true;
+            ctx.drawImage(photo, 0, 0, SIZE, SIZE);
+            ctx.restore();
+        }
     }
 
-    /* Pixel mode is the default look. The button switches to the clear photo.
-       aria-pressed is "true" while the clear photo is showing. */
+    function pointerToCanvas(event) {
+        var rect = canvas.getBoundingClientRect();
+        var scale = SIZE / rect.width;
+        return {
+            x: (event.clientX - rect.left) * scale,
+            y: (event.clientY - rect.top) * scale
+        };
+    }
+
     function showPixels(on) {
         canvas.hidden = !on;
         photo.hidden = on;
@@ -39,12 +54,24 @@
             drawPixelated();
         }
     }
+    // Show the pixelated version when the pointer moves over the canvas, and show the sharp version when it leaves.
+    canvas.addEventListener("pointermove", function (event) {
+        var p = pointerToCanvas(event);
+        drawPixelated(p.x, p.y);
+    });
+
+    canvas.addEventListener("pointerleave", function () {
+        drawPixelated();
+    });
+
+    canvas.addEventListener("pointercancel", function () {
+        drawPixelated();
+    });
 
     toggle.addEventListener("click", function () {
         showPixels(toggle.getAttribute("aria-pressed") === "true");
     });
 
-    /* Start in pixel mode once the photo has loaded */
     function start() {
         showPixels(true);
     }

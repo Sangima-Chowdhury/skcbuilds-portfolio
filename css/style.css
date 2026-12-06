@@ -265,3 +265,8 @@ button.btn {
     color: var(--on-accent);
     background: var(--violet);
 }
+
+/* Prevent the canvas from scrolling the page when the pointer is dragged over it. */
+.hero-photo canvas {
+    touch-action: pan-y;
+}
