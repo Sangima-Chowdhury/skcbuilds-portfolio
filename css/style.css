@@ -1,4 +1,4 @@
-/* style.css: shared styles for every page of the portfolio. */
+/* style.css: styles for the portfolio page. */
 
 /* Colour tokens for the light theme. Dark theme values are added later. */
 :root {
@@ -12,6 +12,10 @@
     --glow1: rgba(140, 225, 255, 0.55);
     --glow2: rgba(255, 150, 220, 0.5);
     --grid: rgba(91, 46, 230, 0.07);
+    --off: #EDE7FF;
+    --good: #0B6B3A;
+    --on-accent: #FFFFFF;
+    --holo: linear-gradient(120deg, #FFB3E1 0%, #C9B6FF 50%, #A8F0FF 100%);
     color-scheme: light;
 }
 
@@ -86,4 +90,118 @@ footer {
 :focus-visible {
     outline: 3px solid var(--pink);
     outline-offset: 3px;
+}
+
+/* Cards: white panels with a gradient strip along the top */
+.card {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto 20px;
+    padding: 32px 28px 24px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(91, 46, 230, 0.12);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--holo);
+    border-radius: 18px 18px 0 0;
+}
+
+/* Hero text styles */
+.hello {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    background: var(--off);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.hello::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--good);
+}
+
+.label {
+    margin: 0;
+    color: var(--violet);
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+.hl {
+    background: var(--holo) no-repeat 0 92% / 100% 0.38em;
+}
+
+.offer {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.role {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* Skill pills */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    padding: 4px 12px;
+    background: var(--off);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* Buttons: links styled as pills */
+.btn {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: 10px 18px;
+    color: var(--violet);
+    background: transparent;
+    border: 2px solid var(--violet);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--off);
+}
+
+.btn.solid {
+    color: var(--on-accent);
+    background: var(--violet);
+}
+
+.btn.solid:hover {
+    background: var(--pink);
+    border-color: var(--pink);
 }
