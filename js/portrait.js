@@ -13,6 +13,9 @@
     var SIZE = 640;
     var BLOCKS = 48;
     var RADIUS = 110;
+    var STEP = 48;
+    var keyX = SIZE / 2;
+    var keyY = SIZE / 2;
 
     var ctx = canvas.getContext("2d");
     var small = document.createElement("canvas");
@@ -67,11 +70,47 @@
     canvas.addEventListener("pointercancel", function () {
         drawPixelated();
     });
+    // Move the sharp area with the arrow keys, and hide it when Escape is pressed.
+    function clamp(value) {
+        return Math.max(0, Math.min(SIZE, value));
+    }
+
+    canvas.addEventListener("keydown", function (event) {
+        var moved = true;
+
+        if (event.key === "ArrowLeft") {
+            keyX = clamp(keyX - STEP);
+        } else if (event.key === "ArrowRight") {
+            keyX = clamp(keyX + STEP);
+        } else if (event.key === "ArrowUp") {
+            keyY = clamp(keyY - STEP);
+        } else if (event.key === "ArrowDown") {
+            keyY = clamp(keyY + STEP);
+        } else if (event.key === "Escape") {
+            drawPixelated();
+            return;
+        } else {
+            moved = false;
+        }
+
+        if (moved) {
+            event.preventDefault();
+            drawPixelated(keyX, keyY);
+        }
+    });
+
+    canvas.addEventListener("focus", function () {
+        drawPixelated(keyX, keyY);
+    });
+
+    canvas.addEventListener("blur", function () {
+        drawPixelated();
+    });
 
     toggle.addEventListener("click", function () {
         showPixels(toggle.getAttribute("aria-pressed") === "true");
     });
-
+    // Start the pixelated version when the photo is loaded.
     function start() {
         showPixels(true);
     }

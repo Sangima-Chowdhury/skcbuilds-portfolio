@@ -270,3 +270,9 @@ button.btn {
 .hero-photo canvas {
     touch-action: pan-y;
 }
+
+/* Show a focus ring on the canvas when it is focused via the keyboard. */
+.hero-photo canvas:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 4px;
+}
