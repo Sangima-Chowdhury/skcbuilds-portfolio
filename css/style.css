@@ -278,11 +278,13 @@ button.btn {
 }
 
 /* Work section: project cards, one column on phones */
-.work {
+.work,
+.about {
     margin-top: 28px;
 }
 
-.work h2 {
+.work h2,
+.about h2 {
     margin: 0 0 8px;
     font-size: clamp(1.5rem, 4vw, 2rem);
 }
@@ -300,5 +302,29 @@ button.btn {
 @media (min-width: 800px) {
     .work-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* About section: three traits, one column on phones */
+.traits {
+    display: grid;
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.traits h3 {
+    margin: 0 0 4px;
+    color: var(--violet);
+}
+
+.traits p {
+    margin: 0;
+}
+
+@media (min-width: 800px) {
+    .traits {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
