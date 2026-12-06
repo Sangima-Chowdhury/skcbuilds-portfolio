@@ -473,10 +473,14 @@ button.btn {
     overflow: hidden;
     background: var(--card);
     box-shadow: 0 10px 28px rgba(23, 19, 58, 0.25);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 580px;
 }
 
 .ph-top {
-    padding: 14px;
+    padding: 10px 14px;
     background: var(--brand);
     color: var(--on-accent);
     font-weight: 800;
@@ -561,4 +565,27 @@ button.btn {
         grid-template-columns: 1fr 1fr;
         align-items: center;
     }
+}
+
+/* The notch at the top of the phone example */
+.ph-notch {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    z-index: 2;
+    width: 80px;
+    height: 20px;
+    transform: translateX(-50%);
+    border-radius: 12px;
+    background: var(--ink);
+}
+
+.ph-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 18px 4px;
+    background: var(--brand);
+    color: var(--on-accent);
+    font-size: 0.72rem;
+    font-weight: 800;
 }
