@@ -49,9 +49,15 @@
                     <a class="btn" href="#work">See my projects</a>
                 </p>
             </div>
+            <!-- Portrait photo: original and pixelated version -->
             <figure class="hero-photo">
-                <img src="images/sangima-portrait.jpg" width="1000" height="1000"
+                <img id="portrait-photo" src="images/sangima-portrait.jpg" width="1000" height="1000"
                     alt="Portrait photo of Sangima Chowdhury">
+                <canvas id="portrait-canvas" width="640" height="640" hidden role="img"
+                    aria-label="Pixelated version of the portrait photo of Sangima Chowdhury"></canvas>
+                <figcaption>
+                    <button class="btn" id="pixel-toggle" type="button" aria-pressed="false">Clear photo</button>
+                </figcaption>
             </figure>
         </section>
     </main>
@@ -68,6 +74,7 @@
                     aria-label="Instagram (opens in a new tab)">Instagram</a></li>
         </ul>
     </footer>
+    <script src="js/portrait.js"></script>
 </body>
 
 </html>

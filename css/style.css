@@ -217,7 +217,9 @@ footer {
     margin: 0 auto;
 }
 
-.hero-photo img {
+/* Portrait photo and pixelated version: full width, with a border and rounded corners */
+.hero-photo img,
+.hero-photo canvas {
     display: block;
     width: 100%;
     height: auto;
@@ -240,4 +242,26 @@ footer {
     margin: 0;
     padding: 0;
     list-style: none;
+}
+
+/* The hidden attribute must win over display: block above */
+.hero-photo [hidden] {
+    display: none;
+}
+
+.hero-photo figcaption {
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Real buttons styled like the link buttons */
+button.btn {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn[aria-pressed="true"] {
+    color: var(--on-accent);
+    background: var(--violet);
 }
