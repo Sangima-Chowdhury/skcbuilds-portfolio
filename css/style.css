@@ -852,3 +852,77 @@ button.btn {
     text-align: center;
     font-weight: 800;
 }
+
+/* Owner control: key message and three proof cards */
+.punch {
+    margin-top: 22px;
+    padding: 18px;
+    border: 2px solid var(--violet);
+    border-radius: 20px;
+    background: var(--holo);
+}
+
+.punch h3 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+}
+
+.pts {
+    margin: 0 0 14px;
+    padding-left: 22px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.proofs {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.proofs li {
+    padding: 12px;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+}
+
+.proofs .em {
+    display: block;
+    font-size: 1.8rem;
+}
+
+.proofs strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.proofs p {
+    margin: 4px 0 0;
+}
+
+.proofs .tag {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.proofs a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--violet);
+    font-weight: 700;
+}
+
+.proofs a:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+@media (min-width: 800px) {
+    .proofs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
