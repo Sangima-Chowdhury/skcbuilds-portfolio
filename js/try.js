@@ -84,6 +84,11 @@
     var payMsg = document.getElementById("ph-paymsg");
     var basket = [];
     var timer = null;
+    var promoEl = document.getElementById("ph-promo");
+    var promoBtn = document.getElementById("own-promo");
+    var soldBtn = document.getElementById("own-sold");
+    var promoOn = false;
+    var soldOn = false;
 
     function money(amount) {
         return "£" + amount.toFixed(2);
@@ -212,6 +217,20 @@
         }
     }
 
+    // Make the phone match the owner's choices: promo banner and the first item sold out
+    function applyOwner() {
+        promoEl.hidden = !promoOn;
+        [list.querySelector(".item"), menuList.querySelector(".item")].forEach(function (el) {
+            if (el) {
+                el.classList.toggle("soldout", soldOn);
+                el.disabled = soldOn;
+            }
+        });
+        promoBtn.setAttribute("aria-pressed", promoOn ? "true" : "false");
+        soldBtn.setAttribute("aria-pressed", soldOn ? "true" : "false");
+    }
+
+
     // Render the phone with the selected shop and colour, and update the list of items and menu
     function render() {
         var kind = document.querySelector('input[name="kind"]:checked').value;
@@ -240,6 +259,8 @@
         updateTotals();
         okMsg.textContent = "";
         payMsg.textContent = "";
+
+        applyOwner();
 
         go("home");
     }
@@ -282,6 +303,16 @@
         updateTotals();
         drawBasket();
         payMsg.textContent = "✅ Order confirmed (" + money(sum) + "). Demo only: no payment was taken and nothing was sent.";
+    });
+
+    promoBtn.addEventListener("click", function () {
+        promoOn = !promoOn;
+        applyOwner();
+    });
+
+    soldBtn.addEventListener("click", function () {
+        soldOn = !soldOn;
+        applyOwner();
     });
 
     render();
