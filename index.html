@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sangima Chowdhury | AI engineer and web developer in East London</title>
     <meta name="description"
-        content="Sangima Chowdhury is an AI engineer and web developer in East London, London. She builds AI agents, chatbots and web apps that save teams time. She builds websites and whole payment system for small businesses and teams so they can own what they build.">
+        content="Sangima Chowdhury is an AI engineer and web developer in East London, London. She builds AI agents, chatbots, web apps and payment systems that save teams time.">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
@@ -167,6 +167,23 @@
                             </div>
                         </div>
 
+                        <div class="ph-screen" data-screen="basket" hidden>
+                            <p class="ph-h">Your basket</p>
+                            <div class="ph-card">
+                                <ul class="ph-list" id="ph-list"></ul>
+                                <p class="ph-sum">Total <b id="ph-sum">£0.00</b></p>
+                                <button type="button" class="ph-cta" id="ph-pay">Pay now (demo)</button>
+                                <p class="ph-small" id="ph-paymsg" role="status"></p>
+                            </div>
+                        </div>
+
+                        <div class="ph-basket" id="ph-basketbar">
+                            <span><span aria-hidden="true">🛒</span> <b id="ph-count">0</b> items · <b
+                                    id="ph-total">£0.00</b></span>
+                            <button type="button" class="ph-order" id="ph-order">Order</button>
+                        </div>
+                        <p class="ph-ok" id="ph-ok" role="status"></p>
+
                         <div class="ph-tabs">
                             <button type="button" data-go="home" aria-current="page"><span
                                     aria-hidden="true">🏠</span><small>Home</small></button>
@@ -264,8 +281,8 @@
         <ul class="socials" aria-label="Social links">
             <li><a href="https://github.com/Sangima-Chowdhury" target="_blank" rel="noopener noreferrer"
                     aria-label="GitHub (opens in a new tab)">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/YOUR-PROFILE/" target="_blank" rel="noopener noreferrer"
-                    aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/sangima-chowdhury-523aa7352" target="_blank"
+                    rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/skcbuilds/" target="_blank" rel="noopener noreferrer"
                     aria-label="Instagram (opens in a new tab)">Instagram</a></li>
         </ul>
@@ -273,6 +290,6 @@
     <script src="js/portrait.js"></script>
     <script src="js/try.js"></script>
 </body>
-</body>
+
 
 </html>

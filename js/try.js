@@ -60,6 +60,7 @@
             ]
         }
     };
+
     // Get references to the phone, list, and input elements
     var phone = document.getElementById("phone");
     var list = document.getElementById("ph-items");
@@ -74,36 +75,122 @@
     var tabs = phone.querySelectorAll(".ph-tabs button");
     var callMsg = document.getElementById("ph-callmsg");
     var dirMsg = document.getElementById("ph-dirmsg");
+    var basketBar = document.getElementById("ph-basketbar");
+    var basketList = document.getElementById("ph-list");
+    var countEl = document.getElementById("ph-count");
+    var totalEl = document.getElementById("ph-total");
+    var sumEl = document.getElementById("ph-sum");
+    var okMsg = document.getElementById("ph-ok");
+    var payMsg = document.getElementById("ph-paymsg");
+    var basket = [];
+    var timer = null;
 
     function money(amount) {
         return "£" + amount.toFixed(2);
     }
-    // Create a list item for a menu item, with the emoji, name, note, and price
+
+    function updateTotals() {
+        var sum = basket.reduce(function (total, line) {
+            return total + line.price;
+        }, 0);
+        countEl.textContent = basket.length;
+        totalEl.textContent = money(sum);
+        sumEl.textContent = money(sum);
+        return sum;
+    }
+
+    function say(message) {
+        okMsg.textContent = message;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            okMsg.textContent = "";
+        }, 1500);
+    }
+
+    function addItem(item) {
+        basket.push({ emoji: item[0], name: item[1], price: item[3] });
+        updateTotals();
+        say("Added " + item[0] + " " + item[1]);
+    }
+
+    function drawBasket() {
+        var groups = {};
+        var empty;
+
+        basketList.textContent = "";
+
+        if (basket.length === 0) {
+            empty = document.createElement("li");
+            empty.textContent = "Your basket is empty. Add something first.";
+            basketList.appendChild(empty);
+            return;
+        }
+
+        basket.forEach(function (line) {
+            var group = groups[line.name];
+            if (!group) {
+                group = { emoji: line.emoji, name: line.name, qty: 0, total: 0 };
+                groups[line.name] = group;
+            }
+            group.qty += 1;
+            group.total += line.price;
+        });
+
+        Object.keys(groups).forEach(function (key) {
+            var group = groups[key];
+            var row = document.createElement("li");
+            var left = document.createElement("span");
+            var right = document.createElement("span");
+
+            left.textContent = group.emoji + " " + group.name + " x" + group.qty;
+            right.textContent = money(group.total);
+            row.appendChild(left);
+            row.appendChild(right);
+            basketList.appendChild(row);
+        });
+    }
+
+    // Create a list item for a menu item, with the emoji, name, note, and price, and a button to add it to the basket. The button has an aria-label for screen readers.
     function makeItem(item) {
         var row = document.createElement("li");
-        row.className = "item";
-
+        var button = document.createElement("button");
         var emoji = document.createElement("span");
+        var name = document.createElement("span");
+        var note = document.createElement("span");
+        var price = document.createElement("span");
+        var add = document.createElement("span");
+
+        button.type = "button";
+        button.className = "item";
+        button.setAttribute("aria-label", "Add " + item[1] + ", " + money(item[3]) + ", to basket");
+
         emoji.setAttribute("aria-hidden", "true");
         emoji.textContent = item[0];
 
-        var name = document.createElement("span");
         name.className = "nm";
         name.textContent = item[1];
-
-        var note = document.createElement("span");
         note.textContent = item[2];
         name.appendChild(note);
 
-        var price = document.createElement("span");
         price.className = "pr";
         price.textContent = money(item[3]);
 
-        row.appendChild(emoji);
-        row.appendChild(name);
-        row.appendChild(price);
+        add.className = "add";
+        add.setAttribute("aria-hidden", "true");
+        add.textContent = "+";
+
+        button.appendChild(emoji);
+        button.appendChild(name);
+        button.appendChild(price);
+        button.appendChild(add);
+        button.addEventListener("click", function () {
+            addItem(item);
+        });
+
+        row.appendChild(button);
         return row;
     }
+
     // Show the selected screen and update the tabs to indicate which one is current
     function go(name) {
         Array.prototype.forEach.call(screens, function (screen) {
@@ -118,21 +205,12 @@
         });
         callMsg.textContent = "";
         dirMsg.textContent = "";
+        basketBar.hidden = !(name === "home" || name === "menu");
+        if (name === "basket") {
+            drawBasket();
+            payMsg.textContent = "";
+        }
     }
-    // Add event listeners to the tabs to call go() when they are clicked
-    Array.prototype.forEach.call(tabs, function (tab) {
-        tab.addEventListener("click", function () {
-            go(tab.getAttribute("data-go"));
-        });
-    });
-
-    document.getElementById("ph-callbtn").addEventListener("click", function () {
-        callMsg.textContent = "Calling... this is a demo, nothing is dialled.";
-    });
-
-    document.getElementById("ph-dirbtn").addEventListener("click", function () {
-        dirMsg.textContent = "Opening maps... this is a demo.";
-    });
 
     // Render the phone with the selected shop and colour, and update the list of items and menu
     function render() {
@@ -158,11 +236,52 @@
             menuList.appendChild(makeItem(item));
         });
 
+        basket = [];
+        updateTotals();
+        okMsg.textContent = "";
+        payMsg.textContent = "";
+
         go("home");
     }
+
     // Add event listeners to the input elements to call render() when they change
     Array.prototype.forEach.call(picks, function (input) {
         input.addEventListener("change", render);
+    });
+
+    // Add event listeners to the tabs to call go() when they are clicked
+    Array.prototype.forEach.call(tabs, function (tab) {
+        tab.addEventListener("click", function () {
+            go(tab.getAttribute("data-go"));
+        });
+    });
+
+    document.getElementById("ph-callbtn").addEventListener("click", function () {
+        callMsg.textContent = "Calling... this is a demo, nothing is dialled.";
+    });
+
+    document.getElementById("ph-dirbtn").addEventListener("click", function () {
+        dirMsg.textContent = "Opening maps... this is a demo.";
+    });
+
+    document.getElementById("ph-order").addEventListener("click", function () {
+        go("basket");
+    });
+
+    // Add an event listener to the pay button to clear the basket and show a confirmation message
+    document.getElementById("ph-pay").addEventListener("click", function () {
+        var sum;
+
+        if (basket.length === 0) {
+            payMsg.textContent = "Add something to your basket first.";
+            return;
+        }
+
+        sum = updateTotals();
+        basket = [];
+        updateTotals();
+        drawBasket();
+        payMsg.textContent = "✅ Order confirmed (" + money(sum) + "). Demo only: no payment was taken and nothing was sent.";
     });
 
     render();

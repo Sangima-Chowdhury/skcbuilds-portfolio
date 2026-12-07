@@ -533,6 +533,12 @@ button.btn {
     border: 2px solid var(--line);
     border-radius: 14px;
     font-size: 1.5rem;
+    width: 100%;
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .item .nm {
@@ -727,4 +733,83 @@ button.btn {
 .ph-tabs button:focus-visible {
     outline: 3px solid var(--pink);
     outline-offset: 2px;
+}
+
+/* Phone basket */
+.item .add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--on-accent);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.item:focus-visible,
+.ph-order:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 2px;
+}
+
+.ph-basket {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 12px 0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--off);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.ph-basket[hidden] {
+    display: none;
+}
+
+.ph-order {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.ph-ok {
+    min-height: 1.3em;
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.ph-list {
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.ph-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.ph-sum {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
 }
