@@ -11,7 +11,16 @@
                 { id: "#42", what: "Family feast", kind: "Delivery", pay: "Paid by card (test mode)", step: 0 },
                 { id: "#43", what: "1 biryani", kind: "Takeaway", pay: "Paid by card (test mode)", step: 1 }
             ],
-            alert: "📧 An email alert arrives for every new paid order."
+            alert: "📧 An email alert arrives for every new paid order.",
+            cur: "£",
+            decimals: 2,
+            step: 0.1,
+            menu: [
+                { n: "🍛 Chicken tikka masala", p: 11.5 },
+                { n: "🍖 Lamb bhuna", p: 12.9 },
+                { n: "🫓 Garlic naan", p: 2.9 }
+            ],
+            promo: "Promo banner is live on the website."
         },
         foodandchaos: {
             title: "Food and Chaos: owner dashboard",
@@ -21,7 +30,16 @@
                 { id: "#18", what: "Biryani box", kind: "Cash on delivery", pay: "Cash on delivery", step: 0 },
                 { id: "#19", what: "Shingara x4", kind: "bKash", pay: "bKash: check the TrxID", step: 2 }
             ],
-            alert: "📱 Customers see the order status page update as you tap."
+            alert: "📱 Customers see the order status page update as you tap.",
+            cur: "৳",
+            decimals: 0,
+            step: 10,
+            menu: [
+                { n: "🍲 Khichuri", p: 220 },
+                { n: "🍗 Biryani box", p: 350 },
+                { n: "🥟 Shingara x4", p: 120 }
+            ],
+            promo: "Promo banner is live on the page."
         },
         mabakers: {
             title: "Ma Bakers: owner dashboard",
@@ -31,7 +49,16 @@
                 { id: "#09", what: "Cupcake box x2", kind: "Pick up Fri", pay: "Paid by card (test mode)", step: 1 },
                 { id: "#10", what: "Sourdough loaf", kind: "Pick up today", pay: "Paid by card (test mode)", step: 0 }
             ],
-            alert: "📧 The customer gets an email confirmation for each order."
+            alert: "📧 The customer gets an email confirmation for each order.",
+            cur: "£",
+            decimals: 2,
+            step: 0.1,
+            menu: [
+                { n: "🎂 Birthday cake", p: 28 },
+                { n: "🧁 Cupcake box", p: 8 },
+                { n: "🍞 Sourdough", p: 4.5 }
+            ],
+            promo: "Promo banner is live on the shop."
         }
     };
 
@@ -47,10 +74,15 @@
     var tilesEl = document.getElementById("dash-tiles");
     var ordersEl = document.getElementById("dash-orders");
     var alertEl = document.getElementById("dash-alert");
+    var menuEl = document.getElementById("dash-menu");
+    var promoBtn = document.getElementById("dash-promo");
+    var promoMsg = document.getElementById("dash-promo-msg");
     var tabs = document.querySelectorAll(".dtab");
     var opens = document.querySelectorAll(".dash-open");
     var current = "nazrana";
     var state = {};
+    var menus = {};
+    var promos = {};
 
     // Build an element with an optional class and text, so the drawing code stays short
     function make(tag, className, text) {
@@ -109,7 +141,53 @@
         return row;
     }
 
-    // Redraw the title, tiles and orders for the current tab, then put keyboard focus back
+    function money(shop, amount) {
+        return shop.cur + amount.toFixed(shop.decimals);
+    }
+
+    // One menu row: the name, a price stepper, and a sold out switch
+    function makeMenuRow(shop, item) {
+        var row = make("li", item.off ? "drow off" : "drow");
+        var stepper = make("span", "step");
+        var minus = make("button", "", "−");
+        var plus = make("button", "", "+");
+        var toggle = make("button", "btn", item.off ? "Back on" : "Sold out");
+
+        row.appendChild(make("span", "dname", item.n));
+
+        minus.type = "button";
+        minus.setAttribute("data-id", "minus-" + item.n);
+        minus.setAttribute("aria-label", "Lower price of " + item.n + ", currently " + money(shop, item.p));
+        minus.addEventListener("click", function () {
+            item.p = Math.max(shop.step, Math.round((item.p - shop.step) * 100) / 100);
+            draw("minus-" + item.n);
+        });
+
+        plus.type = "button";
+        plus.setAttribute("data-id", "plus-" + item.n);
+        plus.setAttribute("aria-label", "Raise price of " + item.n + ", currently " + money(shop, item.p));
+        plus.addEventListener("click", function () {
+            item.p = Math.round((item.p + shop.step) * 100) / 100;
+            draw("plus-" + item.n);
+        });
+
+        stepper.appendChild(minus);
+        stepper.appendChild(make("span", "", money(shop, item.p)));
+        stepper.appendChild(plus);
+        row.appendChild(stepper);
+
+        toggle.type = "button";
+        toggle.setAttribute("data-id", "off-" + item.n);
+        toggle.addEventListener("click", function () {
+            item.off = !item.off;
+            draw("off-" + item.n);
+        });
+        row.appendChild(toggle);
+
+        return row;
+    }
+
+    // Redraw the title, tiles, orders and menu for the current tab, then put keyboard focus back
     function draw(focusId) {
         var shop = shops[current];
         var orders = state[current];
@@ -126,6 +204,7 @@
         alertEl.textContent = shop.alert;
         tilesEl.textContent = "";
         ordersEl.textContent = "";
+        menuEl.textContent = "";
 
         tilesEl.appendChild(makeTile("Orders today", orders.length));
         tilesEl.appendChild(makeTile("Waiting", waiting));
@@ -134,9 +213,15 @@
         orders.forEach(function (order) {
             ordersEl.appendChild(makeOrder(shop, order, last));
         });
+        menus[current].forEach(function (item) {
+            menuEl.appendChild(makeMenuRow(shop, item));
+        });
+
+        promoBtn.setAttribute("aria-pressed", promos[current] ? "true" : "false");
+        promoMsg.textContent = promos[current] ? shop.promo : "";
 
         if (focusId) {
-            again = ordersEl.querySelector('button[data-id="' + focusId + '"]');
+            again = panel.querySelector('button[data-id="' + focusId + '"]');
             if (again) {
                 again.focus();
             }
@@ -198,11 +283,20 @@
         });
     });
 
+    promoBtn.addEventListener("click", function () {
+        promos[current] = !promos[current];
+        draw();
+    });
+
     // Copy the orders so moving one along never changes the original data
     Object.keys(shops).forEach(function (key) {
         state[key] = shops[key].orders.map(function (order) {
             return { id: order.id, what: order.what, kind: order.kind, pay: order.pay, step: order.step };
         });
+        menus[key] = shops[key].menu.map(function (item) {
+            return { n: item.n, p: item.p, off: false };
+        });
+        promos[key] = false;
     });
 
     draw();

@@ -1115,3 +1115,43 @@ button.btn {
     padding: 6px 12px;
     font-size: 0.85rem;
 }
+
+/* Dashboard menu editor and promo */
+.step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.step button {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--violet);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--violet);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.step button:focus-visible,
+#dash-promo:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 2px;
+}
+
+.drow.off .dname {
+    opacity: 0.55;
+    text-decoration: line-through;
+}
+
+.dash-promo-msg {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+}
+
+@media (min-width: 700px) {
+    .dash-body {
+        grid-template-columns: 1fr 1fr;
+    }
+}
