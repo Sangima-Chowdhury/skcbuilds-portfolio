@@ -216,6 +216,38 @@
                     <li>Your shop. Your website. Your changes, any time.</li>
                 </ul>
 
+                <div class="peek">
+                    <button type="button" class="btn solid" id="peek-btn" aria-expanded="false"
+                        aria-controls="dash">Peek at the owner dashboards</button>
+                    <div class="dash" id="dash" hidden>
+                        <div class="dash-top"><span id="dash-title">Owner dashboard</span><span>template, made-up
+                                data</span></div>
+                        <div class="dtabs" role="tablist" aria-label="Choose a dashboard template">
+                            <button type="button" role="tab" class="dtab" id="tab-nazrana" data-dash="nazrana"
+                                aria-selected="true" aria-controls="dash-panel"><span aria-hidden="true">🍛</span>
+                                Nazrana</button>
+                            <button type="button" role="tab" class="dtab" id="tab-foodandchaos" data-dash="foodandchaos"
+                                aria-selected="false" aria-controls="dash-panel" tabindex="-1"><span
+                                    aria-hidden="true">🍲</span> Food and Chaos</button>
+                            <button type="button" role="tab" class="dtab" id="tab-mabakers" data-dash="mabakers"
+                                aria-selected="false" aria-controls="dash-panel" tabindex="-1"><span
+                                    aria-hidden="true">🧁</span> Ma Bakers</button>
+                        </div>
+                        <div id="dash-panel" role="tabpanel" aria-labelledby="tab-nazrana">
+                            <ul class="tiles" id="dash-tiles"></ul>
+                            <div class="dash-body">
+                                <div>
+                                    <h4>New orders</h4>
+                                    <ul class="dlist" id="dash-orders"></ul>
+                                </div>
+                            </div>
+                            <p class="dash-alert" id="dash-alert"></p>
+                        </div>
+                        <p class="muted dash-note">These are templates with made-up data. The real dashboards are
+                            private and have their own logins.</p>
+                    </div>
+                </div>
+
                 <ul class="proofs">
                     <li>
                         <span class="em" aria-hidden="true">🧁</span>
@@ -335,6 +367,7 @@
     </footer>
     <script src="js/portrait.js"></script>
     <script src="js/try.js"></script>
+    <script src="js/dashboard.js"></script>
 </body>
 
 
