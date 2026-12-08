@@ -1301,3 +1301,111 @@ button.btn {
         transition: none;
     }
 }
+
+/* Play section: Real or fake */
+.rf-prog {
+    margin: 10px 0 0;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.rf-card {
+    max-width: 460px;
+    margin: 12px 0;
+    padding: 16px;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+}
+
+.rf-src {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font: 0.78rem ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.rf-big {
+    margin: 0 0 6px;
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.rf-text {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.rf-sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.rf-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.rf-ans {
+    max-width: 460px;
+    margin: 12px 0;
+    padding: 12px 16px;
+    border: 2px solid var(--violet);
+    border-radius: 14px;
+    background: var(--off);
+}
+
+.rf-ans.ok {
+    border-color: var(--ok-line);
+    background: var(--ok-bg);
+}
+
+.rf-ans.no {
+    border-color: var(--pink);
+}
+
+.rf-ans h4,
+#rf-score {
+    margin: 0 0 6px;
+}
+
+.rf-ans ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+}
+
+.habits {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.habits li {
+    padding: 12px;
+    border: 2px solid var(--violet);
+    border-radius: 14px;
+    background: var(--card);
+    font-weight: 700;
+    text-align: center;
+}
+
+.habits .em {
+    display: block;
+    font-size: 1.8rem;
+}
+
+.habits small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+@media (min-width: 600px) {
+    .habits {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
