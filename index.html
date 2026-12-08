@@ -324,6 +324,22 @@
                 </article>
             </div>
         </section>
+        <!-- Play: small games -->
+        <section class="card play" id="play" aria-labelledby="play-title">
+            <p class="label">// play</p>
+            <h2 id="play-title">Play</h2>
+            <p class="muted">Small games that show how I think. Nothing here needs a login.</p>
+
+            <article class="game" aria-labelledby="bug-title">
+                <h3 id="bug-title">Can you spot the bug?</h3>
+                <p class="muted" id="bug-round"></p>
+                <div class="code" id="bug-code"></div>
+                <p class="msg" id="bug-msg" role="status"></p>
+                <button type="button" class="btn" id="bug-hint">Hint</button>
+                <button type="button" class="btn solid" id="bug-next" hidden>Next round</button>
+                <p class="muted">Three small Python bugs: easy to write, hard to see.</p>
+            </article>
+        </section>
         <!-- About: who I am and how I work -->
         <section class="card about" id="about" aria-labelledby="about-title">
             <h2 id="about-title">About me</h2>
@@ -375,6 +391,7 @@
     <script src="js/portrait.js"></script>
     <script src="js/try.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/bug.js"></script>
 </body>
 
 

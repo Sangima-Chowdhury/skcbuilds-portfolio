@@ -283,14 +283,16 @@ button.btn {
 .work,
 .about,
 .contact,
-.try {
+.try,
+.play {
     margin-top: 28px;
 }
 
 .work h2,
 .about h2,
 .contact h2,
-.try h2 {
+.try h2,
+.play h2 {
     margin: 0 0 8px;
     font-size: clamp(1.5rem, 4vw, 2rem);
 }
@@ -1153,5 +1155,76 @@ button.btn {
 @media (min-width: 700px) {
     .dash-body {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Anything with the hidden attribute stays hidden, even buttons with their own display */
+[hidden] {
+    display: none;
+}
+
+/* Play section: spot the bug */
+.game {
+    margin-top: 18px;
+}
+
+.code {
+    margin: 10px 0;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--ink);
+    overflow-x: auto;
+}
+
+.code-line {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #F4F0FF;
+    font: 0.78rem/1.5 ui-monospace, "SF Mono", Consolas, monospace;
+    text-align: left;
+    white-space: pre;
+    cursor: pointer;
+}
+
+.code-line .ln {
+    min-width: 1.4em;
+    color: #BDB3E8;
+    text-align: right;
+}
+
+.code-line:hover {
+    background: #2A2360;
+}
+
+.code-line.wrong {
+    background: #5A1230;
+    text-decoration: line-through;
+    cursor: default;
+}
+
+.code-line.right {
+    background: #0F5A33;
+    cursor: default;
+}
+
+.code-line:focus-visible {
+    outline: 3px solid #FFB3E1;
+    outline-offset: 2px;
+}
+
+.msg {
+    min-height: 3em;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+@media (min-width: 480px) {
+    .code-line {
+        font-size: 0.95rem;
     }
 }
