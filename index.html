@@ -17,6 +17,7 @@
         <a href="index.html">skc.builds</a>
         <nav aria-label="Main">
             <a href="#try">Try it</a>
+            <a href="#build">How I build</a>
             <a href="#work">Work</a>
             <a href="#play">Play</a>
             <a href="#about">About</a>
@@ -287,6 +288,60 @@
             </div>
         </section>
 
+
+        <!-- How I build: tap a part, break it, see how I plan for it -->
+        <section class="card build" id="build" aria-labelledby="build-title">
+            <p class="label">// how_i_build</p>
+            <h2 id="build-title">Things go wrong. Here's how I plan for it.</h2>
+            <p class="muted">This is WithMe, a real app. Tap a part, then try 💥.</p>
+
+            <div class="flow">
+                <button type="button" class="node" data-id="person" aria-pressed="false"><span class="em"
+                        aria-hidden="true">📱</span>Person</button>
+                <span class="arrow" aria-hidden="true">→</span>
+                <button type="button" class="node" data-id="app" aria-pressed="false"><span class="em"
+                        aria-hidden="true">🖥️</span>App</button>
+                <span class="arrow" aria-hidden="true">→</span>
+                <button type="button" class="node" data-id="data" aria-pressed="false"><span class="em"
+                        aria-hidden="true">🗄️</span>Memory</button>
+                <span class="arrow" aria-hidden="true">→</span>
+                <button type="button" class="node" data-id="ai" aria-pressed="false"><span class="em"
+                        aria-hidden="true">✨</span>AI helper</button>
+                <span class="arrow" aria-hidden="true">→</span>
+                <button type="button" class="node" data-id="home" aria-pressed="false"><span class="em"
+                        aria-hidden="true">☁️</span>Hosting</button>
+            </div>
+
+            <div class="detail" role="region" aria-live="polite" aria-label="Details">
+                <p class="muted" id="detail-empty">👆 Tap a part above.</p>
+                <div id="detail-body" hidden>
+                    <h3 id="d-title"></h3>
+                    <ul class="rows">
+                        <li><span class="em" aria-hidden="true">⚙️</span><span><span class="lab">It does</span><span
+                                    id="d-what"></span></span></li>
+                        <li><span class="em" aria-hidden="true">⚠️</span><span><span class="lab">Could go
+                                    wrong</span><span id="d-risk"></span></span></li>
+                        <li class="fixrow" id="d-fixrow" hidden><span class="em"
+                                aria-hidden="true">🛡️</span><span><span class="lab">What I did</span><span
+                                    id="d-fix"></span></span></li>
+                    </ul>
+                    <button type="button" class="btn solid" id="d-break">💥 Break it</button>
+                    <a class="btn" id="d-link" href="https://withme.skcbuilds.uk" target="_blank"
+                        rel="noopener noreferrer" aria-label="Open WithMe (opens in a new tab)" hidden>Open WithMe</a>
+                </div>
+            </div>
+            <p class="tally" id="tally" role="status">Protected: 0 of 5</p>
+
+            <h3>How we would work together</h3>
+            <ol class="steps">
+                <li><span class="em" aria-hidden="true">💬</span>Listen</li>
+                <li><span class="em" aria-hidden="true">🧪</span>Small first version</li>
+                <li><span class="em" aria-hidden="true">🔧</span>Test and fix</li>
+                <li><span class="em" aria-hidden="true">🚀</span>Launch and look after</li>
+            </ol>
+        </section>
+
+
         <!-- Work: live projects I have built -->
         <section class="work" id="work" aria-labelledby="work-title">
             <h2 id="work-title">Things I have built</h2>
@@ -475,6 +530,7 @@
     </footer>
     <script src="js/portrait.js"></script>
     <script src="js/try.js"></script>
+    <script src="js/build.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/bug.js"></script>
     <script src="js/climb.js"></script>

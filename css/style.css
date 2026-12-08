@@ -19,6 +19,9 @@
     color-scheme: light;
     --ok-bg: #E3F6F1;
     --ok-line: #0B7A75;
+    --ok-text: #0B6B66;
+    --bad-bg: #FEE4E2;
+    --bad-line: #B42318;
 }
 
 * {
@@ -284,7 +287,8 @@ button.btn {
 .about,
 .contact,
 .try,
-.play {
+.play,
+.build {
     margin-top: 28px;
 }
 
@@ -292,7 +296,8 @@ button.btn {
 .about h2,
 .contact h2,
 .try h2,
-.play h2 {
+.play h2,
+.build h2 {
     margin: 0 0 8px;
     font-size: clamp(1.5rem, 4vw, 2rem);
 }
@@ -1407,5 +1412,181 @@ button.btn {
 @media (min-width: 600px) {
     .habits {
         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* How I build */
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0;
+}
+
+.arrow {
+    color: var(--muted);
+    font-size: 1.4rem;
+}
+
+.node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 112px;
+    padding: 12px 10px;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.node .em {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.node:hover {
+    border-color: var(--violet);
+}
+
+.node[aria-pressed="true"] {
+    border-color: var(--violet);
+    background: var(--off);
+    box-shadow: 0 0 0 3px var(--violet);
+}
+
+.node:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+.node.broken {
+    border-color: var(--bad-line);
+    background: var(--bad-bg);
+    animation: shake 0.4s 2;
+}
+
+.node.fixed {
+    border-color: var(--ok-line);
+    background: var(--ok-bg);
+}
+
+.node.fixed::after {
+    content: "🛡️";
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    font-size: 1.3rem;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.detail {
+    padding: 14px 16px;
+    border: 2px solid var(--violet);
+    border-radius: 16px;
+    background: var(--card);
+}
+
+.detail h3 {
+    margin: 0 0 8px;
+}
+
+.rows {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.rows li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.rows li[hidden] {
+    display: none;
+}
+
+.rows .em {
+    flex: none;
+    width: 2.2rem;
+    font-size: 1.9rem;
+    text-align: center;
+}
+
+.rows .lab {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rows li.fixrow {
+    color: var(--ok-text);
+}
+
+.tally {
+    margin: 6px 0 0;
+    font-weight: 800;
+    text-align: center;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps li {
+    padding: 10px 6px;
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.steps .em {
+    display: block;
+    font-size: 1.8rem;
+}
+
+@media (min-width: 700px) {
+    .steps {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .node.broken {
+        animation: none;
     }
 }
