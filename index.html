@@ -339,6 +339,45 @@
                 <button type="button" class="btn solid" id="bug-next" hidden>Next round</button>
                 <p class="muted">Three small Python bugs: easy to write, hard to see.</p>
             </article>
+            <!-- Logic climb: answer true or false to climb a mountain -->
+            <article class="game" aria-labelledby="climb-title">
+                <h3 id="climb-title">Logic Climb</h3>
+                <p class="muted">Is the expression true or false? A right answer climbs one rung. A wrong answer slips
+                    one rung. Reach the summit within 10 questions.</p>
+
+                <div class="climb-grid">
+                    <div class="climb-track" id="climb-track" aria-hidden="true">
+                        <svg class="mountain" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <polygon points="50,0 100,100 0,100"></polygon>
+                        </svg>
+                        <svg class="flag" viewBox="0 0 8 10" width="24" height="30" shape-rendering="crispEdges">
+                            <rect x="1" y="0" width="1" height="10" fill="#17133A"></rect>
+                            <rect x="2" y="0" width="5" height="3" fill="#C4116A"></rect>
+                        </svg>
+                        <svg class="climber" id="climber" viewBox="0 0 8 10" width="28" height="35"
+                            shape-rendering="crispEdges">
+                            <rect x="2" y="0" width="4" height="1" fill="#2B1B3D"></rect>
+                            <rect x="1" y="1" width="6" height="1" fill="#2B1B3D"></rect>
+                            <rect x="2" y="2" width="4" height="2" fill="#E0AC82"></rect>
+                            <rect x="1" y="2" width="1" height="2" fill="#C4116A"></rect>
+                            <rect x="6" y="2" width="1" height="2" fill="#C4116A"></rect>
+                            <rect x="1" y="4" width="6" height="3" fill="#5B2EE6"></rect>
+                            <rect x="2" y="7" width="1" height="3" fill="#17133A"></rect>
+                            <rect x="5" y="7" width="1" height="3" fill="#17133A"></rect>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="muted" id="climb-status"></p>
+                        <code class="expr" id="climb-expr"></code>
+                        <button type="button" class="btn solid" id="ans-true">True</button>
+                        <button type="button" class="btn" id="ans-false">False</button>
+                        <p class="msg" id="climb-msg" role="status"></p>
+                        <button type="button" class="btn" id="climb-new">New game</button>
+                        <p class="muted" id="climb-best"></p>
+                    </div>
+                </div>
+            </article>
         </section>
         <!-- About: who I am and how I work -->
         <section class="card about" id="about" aria-labelledby="about-title">
@@ -392,6 +431,7 @@
     <script src="js/try.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/bug.js"></script>
+    <script src="js/climb.js"></script>
 </body>
 
 
