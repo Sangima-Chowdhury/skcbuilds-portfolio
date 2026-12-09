@@ -70,7 +70,7 @@
         }
     ];
 
-    var soon = ["LangGraph", "LangFuse", "LLM-as-judge evals", "pgvector", "pytest and CI", "Docker", "MCP"];
+    var soon = ["LangGraph", "LangFuse", "LLM-as-judge evals", "pgvector", "pytest and CI", "Docker", "MCP", "Whisper (speech to text)"];
     var other = ["SQL", "SQLite", "Jinja2", "REST APIs", "Prompt design", "Gunicorn", "ReportLab (PDF export)", "Pillow"];
 
     var groupsEl = document.getElementById("skill-groups");
