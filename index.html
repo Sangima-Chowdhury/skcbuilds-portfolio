@@ -18,6 +18,7 @@
         <nav aria-label="Main">
             <a href="#try">Try it</a>
             <a href="#build">How I build</a>
+            <a href="#skills">Skills</a>
             <a href="#work">Work</a>
             <a href="#play">Play</a>
             <a href="#about">About</a>
@@ -341,6 +342,79 @@
             </ol>
         </section>
 
+        <!-- Real or fake: spot the scam -->
+        <section class="card pause" id="pause" aria-labelledby="pause-title">
+            <p class="label">// real_or_fake</p>
+            <h2 id="pause-title">Pause before you trust it</h2>
+            <p class="muted">Lots of people lose money or believe things that aren't true online. Can you tell?
+                These are made-up examples.</p>
+            <p class="rf-prog" id="rf-prog"></p>
+
+            <div class="rf-card" id="rf-card">
+                <p class="rf-src" id="rf-src"></p>
+                <p class="rf-big" id="rf-em" aria-hidden="true"></p>
+                <p class="rf-text" id="rf-text"></p>
+                <p class="rf-sub" id="rf-sub"></p>
+            </div>
+
+            <div class="rf-btns" id="rf-btns">
+                <button type="button" class="btn" id="rf-real"><span aria-hidden="true">✅</span> Looks real</button>
+                <button type="button" class="btn" id="rf-fake"><span aria-hidden="true">🚩</span> Looks
+                    fake</button>
+            </div>
+
+            <div class="rf-ans" id="rf-ans" role="status" hidden>
+                <h3 id="rf-verdict"></h3>
+                <ul id="rf-flags"></ul>
+                <p id="rf-tip"></p>
+                <button type="button" class="btn solid" id="rf-next">Next</button>
+            </div>
+
+            <div id="rf-end" hidden>
+                <h3 id="rf-score"></h3>
+                <ul class="habits">
+                    <li><span class="em" aria-hidden="true">✋</span>Pause<small>Don't rush.</small></li>
+                    <li><span class="em" aria-hidden="true">🔎</span>Check<small>Open the real site
+                            yourself.</small></li>
+                    <li><span class="em" aria-hidden="true">💬</span>Ask<small>Show someone you trust.</small></li>
+                </ul>
+                <p>I build things that help people stay safe online, like the review queue in <a href="#work">Mizan</a>.
+                </p>
+                <button type="button" class="btn" id="rf-again">Play again</button>
+            </div>
+        </section>
+
+        <!-- Skills: tap a skill to see the projects that prove it -->
+        <section class="card skillset" id="skills" aria-labelledby="skills-title">
+            <p class="label">// skills</p>
+            <h2 id="skills-title">What I can do, with proof</h2>
+            <p class="muted">Every skill here is backed by a project you can open. Tap a skill to see the project
+                that
+                proves it.</p>
+
+            <div id="skill-groups"></div>
+
+            <div class="proof-box" role="status" aria-live="polite">
+                <p id="proof-text">👆 Tap a skill to see the projects that use it.</p>
+                <ul class="proof-links" id="proof-links"></ul>
+                <button type="button" class="btn" id="clear-filter" hidden>Show all projects</button>
+            </div>
+
+            <div class="group">
+                <h3>Studied, going into my projects next</h3>
+                <ul class="skill-list" id="soon"></ul>
+            </div>
+
+            <div class="group">
+                <h3>Also in my other apps</h3>
+                <ul class="skill-list" id="other"></ul>
+            </div>
+
+            <p class="muted">At Veydar I also build an AI personal assistant agent with unit tests and evaluations.
+                That
+                work is private, so there is no link.</p>
+        </section>
+
 
         <!-- Work: live projects I have built -->
         <section class="work" id="work" aria-labelledby="work-title">
@@ -366,7 +440,8 @@
 
                 <article class="card project">
                     <h3>Mizan</h3>
-                    <p>A campaign intake and moderation system that helps a team keep a fundraising platform safe.</p>
+                    <p>A campaign intake and moderation system that helps a team keep a fundraising platform safe.
+                    </p>
                     <p class="muted">Python, moderation workflow</p>
                     <a class="btn" href="https://mizan.skcbuilds.uk" target="_blank" rel="noopener noreferrer"
                         aria-label="Try Mizan (opens in a new tab)">Try Mizan</a>
@@ -397,10 +472,12 @@
                 <button type="button" class="btn solid" id="bug-next" hidden>Next round</button>
                 <p class="muted">Three small Python bugs: easy to write, hard to see.</p>
             </article>
+
             <!-- Logic climb: answer true or false to climb a mountain -->
             <article class="game" aria-labelledby="climb-title">
                 <h3 id="climb-title">Logic Climb</h3>
-                <p class="muted">Is the expression true or false? A right answer climbs one rung. A wrong answer slips
+                <p class="muted">Is the expression true or false? A right answer climbs one rung. A wrong answer
+                    slips
                     one rung. Reach the summit within 10 questions.</p>
 
                 <div class="climb-grid">
@@ -437,61 +514,29 @@
                 </div>
             </article>
 
-            <article class="game" aria-labelledby="rf-title">
-                <h3 id="rf-title">Real or fake?</h3>
-                <p class="muted">Lots of people lose money or believe things that aren't true online. Can you tell?
-                    These are made-up examples.</p>
-                <p class="rf-prog" id="rf-prog"></p>
-
-                <div class="rf-card" id="rf-card">
-                    <p class="rf-src" id="rf-src"></p>
-                    <p class="rf-big" id="rf-em" aria-hidden="true"></p>
-                    <p class="rf-text" id="rf-text"></p>
-                    <p class="rf-sub" id="rf-sub"></p>
-                </div>
-
-                <div class="rf-btns" id="rf-btns">
-                    <button type="button" class="btn" id="rf-real"><span aria-hidden="true">✅</span> Looks real</button>
-                    <button type="button" class="btn" id="rf-fake"><span aria-hidden="true">🚩</span> Looks
-                        fake</button>
-                </div>
-
-                <div class="rf-ans" id="rf-ans" role="status" hidden>
-                    <h4 id="rf-verdict"></h4>
-                    <ul id="rf-flags"></ul>
-                    <p id="rf-tip"></p>
-                    <button type="button" class="btn solid" id="rf-next">Next</button>
-                </div>
-
-                <div id="rf-end" hidden>
-                    <h4 id="rf-score"></h4>
-                    <ul class="habits">
-                        <li><span class="em" aria-hidden="true">✋</span>Pause<small>Don't rush.</small></li>
-                        <li><span class="em" aria-hidden="true">🔎</span>Check<small>Open the real site
-                                yourself.</small></li>
-                        <li><span class="em" aria-hidden="true">💬</span>Ask<small>Show someone you trust.</small></li>
-                    </ul>
-                    <p>I build things that help people stay safe online, like the review queue in <a
-                            href="#work">Mizan</a>.</p>
-                    <button type="button" class="btn" id="rf-again">Play again</button>
-                </div>
-            </article>
         </section>
+
+
 
         <!-- About: who I am and how I work -->
         <section class="card about" id="about" aria-labelledby="about-title">
             <h2 id="about-title">About me</h2>
-            <p>I'm an AI engineer who builds working products from start to finish: agents that use tools, chatbots that
-                answer from your own documents, Flask and PostgreSQL back ends, and cloud deployment. I'm currently on a
+            <p>I'm an AI engineer who builds working products from start to finish: agents that use tools, chatbots
+                that
+                answer from your own documents, Flask and PostgreSQL back ends, and cloud deployment. I'm currently
+                on a
                 placement as an Agentic AI Engineer at Veydar.</p>
-            <p>Before software, I worked as a teaching assistant supporting children with special educational needs. It
-                taught me to explain complex things clearly and to design for people who need things to be simple. That
+            <p>Before software, I worked as a teaching assistant supporting children with special educational needs.
+                It
+                taught me to explain complex things clearly and to design for people who need things to be simple.
+                That
                 is how I build: for real users, from the first idea to a live product.</p>
 
             <ul class="traits">
                 <li>
                     <h3>Always curious</h3>
-                    <p>I learn by building. Every project here started as something I wanted to understand, and most are
+                    <p>I learn by building. Every project here started as something I wanted to understand, and most
+                        are
                         live.</p>
                 </li>
                 <li>
@@ -530,11 +575,13 @@
     </footer>
     <script src="js/portrait.js"></script>
     <script src="js/try.js"></script>
-    <script src="js/build.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/build.js"></script>
+    <script src="js/realfake.js"></script>
+    <script src="js/skillset.js"></script>
     <script src="js/bug.js"></script>
     <script src="js/climb.js"></script>
-    <script src="js/realfake.js"></script>
+
 </body>
 
 </html>

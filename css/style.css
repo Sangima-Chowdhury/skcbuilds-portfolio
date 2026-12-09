@@ -282,13 +282,15 @@ button.btn {
     outline-offset: 4px;
 }
 
-/* Work section: project cards, one column on phones */
+/* Work section: common rules for project cards, one column on phones etc */
 .work,
 .about,
 .contact,
 .try,
 .play,
-.build {
+.build,
+.skillset,
+.pause {
     margin-top: 28px;
 }
 
@@ -297,7 +299,9 @@ button.btn {
 .contact h2,
 .try h2,
 .play h2,
-.build h2 {
+.build h2,
+.skillset h2,
+.pause h2 {
     margin: 0 0 8px;
     font-size: clamp(1.5rem, 4vw, 2rem);
 }
@@ -1163,11 +1167,6 @@ button.btn {
     }
 }
 
-/* Anything with the hidden attribute stays hidden, even buttons with their own display */
-[hidden] {
-    display: none;
-}
-
 /* Play section: spot the bug */
 .game {
     margin-top: 18px;
@@ -1371,7 +1370,7 @@ button.btn {
     border-color: var(--pink);
 }
 
-.rf-ans h4,
+.rf-ans h3,
 #rf-score {
     margin: 0 0 6px;
 }
@@ -1589,4 +1588,95 @@ button.btn {
     .node.broken {
         animation: none;
     }
+}
+
+
+/* Skills */
+.group h3 {
+    margin: 14px 0 6px;
+    color: var(--pink);
+    font-size: 0.95rem;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--off);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.skill:hover {
+    border-color: var(--violet);
+}
+
+.skill[aria-pressed="true"] {
+    border-color: var(--violet);
+    background: var(--violet);
+    color: var(--on-accent);
+}
+
+.skill:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+.soon {
+    padding: 4px 14px;
+    border: 1.5px dashed var(--muted);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.proof-box {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border: 2px solid var(--violet);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+.proof-box p {
+    margin: 0 0 6px;
+    font-weight: 700;
+}
+
+.proof-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.proof-links a {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1.5px solid var(--violet);
+    border-radius: 999px;
+    color: var(--violet);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* Anything with the hidden attribute stays hidden, even buttons with their own display */
+[hidden] {
+    display: none !important;
 }
