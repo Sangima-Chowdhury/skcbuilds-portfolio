@@ -139,6 +139,27 @@ footer {
     border-radius: 18px 18px 0 0;
 }
 
+/* HUD corners: four small brackets inside the card, like the demo */
+.hud::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    pointer-events: none;
+    --c: var(--violet);
+    background:
+        linear-gradient(var(--c), var(--c)) top left / 16px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) top left / 2px 16px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 16px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 2px 16px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 16px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 2px 16px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 16px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 2px 16px no-repeat;
+}
+
 /* Hero text styles */
 .hello {
     display: inline-flex;
@@ -351,13 +372,26 @@ button.btn {
     list-style: none;
 }
 
+.traits li {
+    padding: 14px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+}
+
+.traits .em {
+    font-size: 1.8rem;
+}
+
 .traits h3 {
-    margin: 0 0 4px;
+    margin: 4px 0;
     color: var(--violet);
+    font-size: 1.05rem;
 }
 
 .traits p {
     margin: 0;
+    color: var(--muted);
 }
 
 @media (min-width: 800px) {
