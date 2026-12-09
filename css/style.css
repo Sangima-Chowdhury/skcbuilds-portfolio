@@ -43,8 +43,15 @@ body {
     background-size: auto, auto, 44px 44px, 44px 44px, auto;
 }
 
+/* Scroll padding: when a link jumps to a section, leave space for the sticky header */
 html {
     scroll-padding-top: 80px;
+}
+
+@media (min-width: 800px) {
+    html {
+        scroll-padding-top: 80px;
+    }
 }
 
 /* Header: sticky bar with logo and menu, always visible while scrolling */
@@ -54,7 +61,7 @@ header {
     z-index: 10;
     max-width: 1120px;
     margin: 0 auto 14px;
-    padding: 10px 0;
+    padding: 6px 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -64,20 +71,55 @@ header {
     border-bottom: 1px solid var(--line);
 }
 
-/* On phones the menu is one row you can swipe sideways */
-nav {
-    display: flex;
-    gap: 4px 16px;
-    width: 100%;
-    overflow-x: auto;
-    white-space: nowrap;
+@media (min-width: 800px) {
+    header {
+        padding: 10px 0;
+    }
 }
 
-@media (min-width: 800px) {
-    nav {
-        width: auto;
-        overflow-x: visible;
-    }
+/* Main menu: without JavaScript the links simply wrap in the bar */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    font-size: 0.95rem;
+}
+
+/* With JavaScript the links become a dropdown panel under the Menu button */
+nav.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 11;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 200px;
+    padding: 8px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(91, 46, 230, 0.18);
+}
+
+nav.dropdown.collapsed {
+    display: none;
+}
+
+nav.dropdown a {
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+nav.dropdown a:hover {
+    background: var(--off);
+    text-decoration: none;
+}
+
+header .menu-btn {
+    margin: 0;
+    padding: 6px 14px;
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 0.9rem;
 }
 
 a {
