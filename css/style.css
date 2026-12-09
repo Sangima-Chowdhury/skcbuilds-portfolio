@@ -30,7 +30,7 @@
 
 body {
     margin: 0;
-    padding: 20px 16px 48px;
+    padding: 0px 16px 48px;
     color: var(--ink);
     line-height: 1.5;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -43,21 +43,41 @@ body {
     background-size: auto, auto, 44px 44px, 44px 44px, auto;
 }
 
-/* Header: logo on the left, menu on the right, wraps on small screens */
+html {
+    scroll-padding-top: 80px;
+}
+
+/* Header: sticky bar with logo and menu, always visible while scrolling */
 header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     max-width: 1120px;
     margin: 0 auto 14px;
+    padding: 10px 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 6px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
 }
 
+/* On phones the menu is one row you can swipe sideways */
 nav {
     display: flex;
-    flex-wrap: wrap;
     gap: 4px 16px;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+@media (min-width: 800px) {
+    nav {
+        width: auto;
+        overflow-x: visible;
+    }
 }
 
 a {
@@ -1653,7 +1673,10 @@ button.btn {
     border: 2px solid var(--violet);
     border-radius: 14px;
     background: var(--card);
-    box-shadow: 0 8px 24px rgba(23, 19, 58, 0.18);
+    box-shadow:
+        0 12px 36px rgba(196, 17, 106, 0.28),
+        0 0 60px rgba(255, 120, 210, 0.30),
+        0 0 0 1px rgba(91, 46, 230, 0.35);
 }
 
 .proof-links {
