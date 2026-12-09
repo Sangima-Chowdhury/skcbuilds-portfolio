@@ -270,6 +270,17 @@
         input.addEventListener("change", render);
     });
 
+    // Surprise me: pick a random shop and a random colour, then redraw the phone
+    document.getElementById("surprise").addEventListener("click", function () {
+        var kinds = document.querySelectorAll('input[name="kind"]');
+        var colours = document.querySelectorAll('input[name="colour"]');
+
+        kinds[Math.floor(Math.random() * kinds.length)].checked = true;
+        colours[Math.floor(Math.random() * colours.length)].checked = true;
+
+        render();
+    });
+
     // Add event listeners to the tabs to call go() when they are clicked
     Array.prototype.forEach.call(tabs, function (tab) {
         tab.addEventListener("click", function () {

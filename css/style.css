@@ -393,6 +393,13 @@ button.btn {
     border: 0;
 }
 
+.try-form #surprise {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    margin: 6px auto 0;
+}
+
 .kinds {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
