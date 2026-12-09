@@ -426,6 +426,24 @@
                     <h3>WithMe</h3>
                     <p>A community needs platform with a chatbot that answers questions from its own documents.</p>
                     <p class="muted">Flask, PostgreSQL, RAG</p>
+                    <details class="case">
+                        <summary>Read the case study</summary>
+                        <dl>
+                            <dt>Problem</dt>
+                            <dd>People in my community needed food, medical help or shelter, and had no simple way to
+                                ask for it without a middleman or fees.</dd>
+                            <dt>What I built</dt>
+                            <dd>A platform where people post a need with photos and others reply directly. AI writes a
+                                one-sentence summary of each post. There are threaded comments, direct messages, email
+                                verification and a chatbot that answers from the project's own documents.</dd>
+                            <dt>Testing</dt>
+                            <dd>I tested every feature by hand on the live site, and found the chatbot used too much
+                                memory on the free server.</dd>
+                            <dt>Lesson</dt>
+                            <dd>I added an off switch for the chatbot so the site stayed up, then moved the app to my
+                                own AWS server. Next I want to move the chatbot to pgvector.</dd>
+                        </dl>
+                    </details>
                     <a class="btn" href="https://withme.skcbuilds.uk" target="_blank" rel="noopener noreferrer"
                         aria-label="Try WithMe (opens in a new tab)">Try WithMe</a>
                 </article>
@@ -434,6 +452,23 @@
                     <h3>RoleRadar</h3>
                     <p>A job search co-pilot that scores your CV against a role and writes a cover letter.</p>
                     <p class="muted">Python, AI agents, tool use</p>
+                    <details class="case">
+                        <summary>Read the case study</summary>
+                        <dl>
+                            <dt>Problem</dt>
+                            <dd>Job hunting means hours of researching each company and rewriting a CV and cover letter
+                                for every role.</dd>
+                            <dt>What I built</dt>
+                            <dd>Paste a job link and an AI agent researches the company, flags red flags, scores how
+                                well your CV fits and writes a tailored cover letter. Claude chooses which tools to use,
+                                step by step.</dd>
+                            <dt>Testing</dt>
+                            <dd>I tried it on real job adverts while job hunting myself.</dd>
+                            <dt>Lesson</dt>
+                            <dd>An agent that picks its own tools needs clear limits. Next I want to add LangGraph, so
+                                it can dig deeper before it scores a role.</dd>
+                        </dl>
+                    </details>
                     <a class="btn" href="https://roleradar.skcbuilds.uk" target="_blank" rel="noopener noreferrer"
                         aria-label="Try RoleRadar (opens in a new tab)">Try RoleRadar</a>
                 </article>
@@ -443,6 +478,23 @@
                     <p>A campaign intake and moderation system that helps a team keep a fundraising platform safe.
                     </p>
                     <p class="muted">Python, moderation workflow</p>
+                    <details class="case">
+                        <summary>Read the case study</summary>
+                        <dl>
+                            <dt>Problem</dt>
+                            <dd>A fundraising platform has to stop scams and unsafe campaigns, but a small team cannot
+                                read everything.</dd>
+                            <dt>What I built</dt>
+                            <dd>A system that checks each new campaign, scores its fraud and policy risk, and puts the
+                                risky ones in a review queue. Staff can also ask it questions in plain English.</dd>
+                            <dt>Testing</dt>
+                            <dd>I ran sample campaigns, both safe and risky, through it and wrote down where it gets
+                                things wrong.</dd>
+                            <dt>Lesson</dt>
+                            <dd>The tool should help a person decide, not decide alone. Before real use it needs a staff
+                                login.</dd>
+                        </dl>
+                    </details>
                     <a class="btn" href="https://mizan.skcbuilds.uk" target="_blank" rel="noopener noreferrer"
                         aria-label="Try Mizan (opens in a new tab)">Try Mizan</a>
                 </article>
@@ -451,6 +503,23 @@
                     <h3>BangLense</h3>
                     <p>An app that takes a photo of a UK official letter and explains it in spoken Bangla.</p>
                     <p class="muted">Python, multimodal AI, speech</p>
+                    <details class="case">
+                        <summary>Read the case study</summary>
+                        <dl>
+                            <dt>Problem</dt>
+                            <dd>Many older people in my community cannot read official letters in English, and they
+                                worry about what the letters say.</dd>
+                            <dt>What I built</dt>
+                            <dd>Take a photo of a UK letter. The app reads it, explains it in plain Bangla and reads the
+                                explanation out loud.</dd>
+                            <dt>Testing</dt>
+                            <dd>I tested it on real letters with an elderly relative who reads Bangla. It has one real
+                                user so far, so I don't claim more than that.</dd>
+                            <dt>Lesson</dt>
+                            <dd>Real users find problems that I don't. Next I want automatic tests and monitoring, so I
+                                can see when it gets a letter wrong.</dd>
+                        </dl>
+                    </details>
                     <a class="btn" href="https://banglense.skcbuilds.uk" target="_blank" rel="noopener noreferrer"
                         aria-label="Try BangLense (opens in a new tab)">Try BangLense</a>
                 </article>
