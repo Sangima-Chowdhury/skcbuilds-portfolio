@@ -295,10 +295,37 @@ footer {
 .socials {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
-    margin: 0;
+    gap: 10px;
+    margin: 0 0 14px;
     padding: 0;
     list-style: none;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    color: var(--violet);
+    background: var(--card);
+    border: 2px solid var(--violet);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.socials a:hover {
+    background: var(--off);
+}
+
+/* On phones the social links are centered, on wider screens they are left aligned */
+footer {
+    text-align: center;
+}
+
+.socials {
+    justify-content: center;
+}
 }
 
 /* The hidden attribute must win over display: block above */
