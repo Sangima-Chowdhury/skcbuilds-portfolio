@@ -52,13 +52,7 @@ body {
 
 /* Scroll padding: when a link jumps to a section, leave space for the sticky header */
 html {
-    scroll-padding-top: 80px;
-}
-
-@media (min-width: 800px) {
-    html {
-        scroll-padding-top: 80px;
-    }
+    scroll-padding-top: 56px;
 }
 
 /* Header: sticky bar with logo and menu, always visible while scrolling */
@@ -383,7 +377,7 @@ footer {
     box-shadow: var(--radiance);
 }
 
-/* On phones the social links are centered, on wider screens they are left aligned */
+/* Footer and social links are centred on every screen size */
 footer {
     text-align: center;
 }
@@ -393,11 +387,7 @@ footer {
 }
 
 
-/* The hidden attribute must win over display: block above */
-.hero-photo [hidden] {
-    display: none;
-}
-
+/* Caption under the portrait */
 .hero-photo figcaption {
     margin-top: 12px;
     text-align: center;
@@ -519,6 +509,7 @@ button.btn {
     border-left: 5px solid var(--pink);
 }
 
+/* Try it section: layout of the shop pickers and the phone */
 .try-layout {
     display: grid;
     gap: 24px;
@@ -742,7 +733,7 @@ button.btn {
     font-size: 0.85rem;
 }
 
-/* Try section layout: stacked on phones, side by side from 800px wide */
+/* The blinking cursor in the hero terminal line and the green dot in the hello message are animated. If the user has requested reduced motion, disable those animations. */
 @media (prefers-reduced-motion: reduce) {
 
     .caret,
@@ -795,12 +786,6 @@ button.btn {
 @keyframes blink {
     50% {
         opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .caret {
-        animation: none;
     }
 }
 
@@ -1271,6 +1256,7 @@ button.btn {
 .btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+    box-shadow: none;
 }
 
 .dash-alert {
@@ -1400,11 +1386,9 @@ button.btn {
 
 /* Play section: Logic Climb */
 .climb-grid {
-    grid-template-columns: 240px 1fr;
-    align-items: center;
-    gap: 40px;
-    max-width: 760px;
-    margin: 14px auto 0;
+    display: grid;
+    gap: 24px;
+    margin-top: 14px;
 }
 
 .climb-track {
@@ -1463,7 +1447,10 @@ button.btn {
 @media (min-width: 700px) {
     .climb-grid {
         grid-template-columns: 240px 1fr;
-        align-items: start;
+        align-items: center;
+        gap: 40px;
+        max-width: 760px;
+        margin: 14px auto 0;
     }
 }
 
