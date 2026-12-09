@@ -247,7 +247,7 @@
     function setOpen(show) {
         box.hidden = !show;
         btn.setAttribute("aria-expanded", show ? "true" : "false");
-        btn.textContent = show ? "Hide the dashboards" : "Peek at the owner dashboards";
+        btn.textContent = show ? "🙈 Hide the dashboards" : "👀 Peek at the owner dashboards";
     }
 
     btn.addEventListener("click", function () {
