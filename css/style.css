@@ -1814,6 +1814,25 @@ button.btn {
     font-weight: 700;
 }
 
+/* CV and contact boxes */
+.cv-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 8px 14px;
+}
+
+.cv-box h2 {
+    margin: 0 0 8px;
+}
+
+.contact-box {
+    padding: 8px 14px;
+    text-align: center;
+}
+
 
 /* Anything with the hidden attribute stays hidden, even buttons with their own display */
 [hidden] {
