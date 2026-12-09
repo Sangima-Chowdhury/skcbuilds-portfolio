@@ -30,7 +30,7 @@
 
 body {
     margin: 0;
-    padding: 0px 16px 48px;
+    padding: 0 16px 48px;
     color: var(--ink);
     line-height: 1.5;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -1796,6 +1796,22 @@ button.btn {
     background-position: left top;
     background-repeat: repeat-y;
     background-size: 4px 8px;
+}
+
+
+/* Voice section: audio player and transcript */
+.voice audio {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.voice details {
+    margin-top: 8px;
+}
+
+.voice summary {
+    cursor: pointer;
+    font-weight: 700;
 }
 
 
