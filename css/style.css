@@ -31,6 +31,34 @@
         0 0 16px rgba(255, 120, 210, 0.22);
 }
 
+/* Dark theme: the same variable names with night colours. Switched on by data-theme="dark" on the html element */
+[data-theme="dark"] {
+    --bg: #070618;
+    --card: #15114F;
+    --ink: #EAF2FF;
+    --muted: #AEB8F2;
+    --pink: #FF5CC8;
+    --violet: #62E6F5;
+    --line: #2F2A86;
+    --glow1: rgba(34, 211, 238, 0.22);
+    --glow2: rgba(255, 79, 184, 0.24);
+    --grid: rgba(98, 230, 245, 0.07);
+    --off: #1A1560;
+    --good: #4ADE9A;
+    --on-accent: #06051A;
+    --holo: linear-gradient(120deg, #4A1670 0%, #25207F 50%, #0B4F70 100%);
+    --ok-bg: #0D3A36;
+    --ok-line: #4ADE9A;
+    --ok-text: #4ADE9A;
+    --bad-bg: #4A1230;
+    --bad-line: #FF8A9B;
+    --radiance:
+        0 0 22px rgba(98, 230, 245, 0.35),
+        0 0 0 1px rgba(98, 230, 245, 0.40);
+    --radiance-soft: 0 0 14px rgba(98, 230, 245, 0.30);
+    color-scheme: dark;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -131,6 +159,18 @@ header .menu-btn {
     font-family: ui-monospace, "SF Mono", Consolas, monospace;
     font-size: 0.9rem;
     box-shadow: var(--radiance);
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header .theme-btn {
+    margin: 0;
+    padding: 6px 14px;
+    font-size: 0.9rem;
 }
 
 a {
@@ -2000,6 +2040,31 @@ button.btn {
 .contact-box {
     padding: 8px 14px;
     text-align: center;
+}
+
+/* Dark theme: the few places where swapping the variables is not enough */
+[data-theme="dark"] .card {
+    border-color: #3A33B0;
+    box-shadow:
+        0 0 0 1px rgba(98, 230, 245, 0.16),
+        0 0 26px rgba(139, 92, 255, 0.22);
+}
+
+[data-theme="dark"] .card::before {
+    background: linear-gradient(120deg, #FF4FB8 0%, #8B5CFF 50%, #22D3EE 100%);
+}
+
+[data-theme="dark"] .code,
+[data-theme="dark"] .expr {
+    background: #0B0A2A;
+}
+
+[data-theme="dark"] .phone {
+    border-color: #2F2A86;
+}
+
+[data-theme="dark"] .ph-notch {
+    background: #2F2A86;
 }
 
 

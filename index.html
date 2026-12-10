@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
+
+</html>
 
 <head>
     <meta charset="utf-8">
@@ -8,6 +10,7 @@
     <meta name="description"
         content="Sangima Chowdhury is an AI engineer and web developer in East London, London. She builds AI agents, chatbots, web apps and payment systems that save teams time.">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme-init.js"></script>
     <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 
@@ -15,21 +18,23 @@
     <!-- Site header: name and main menu -->
     <header>
         <a href="index.html">skc.builds</a>
-        <button type="button" class="btn menu-btn" id="menu-btn" aria-label="Jump to" aria-expanded="false"
-            aria-controls="site-nav" hidden>// jump_to <span aria-hidden="true">▾</span></button>
-        <nav id="site-nav" aria-label="Main">
-            <a href="#try">Try it</a>
-            <a href="#build">How I build</a>
-            <a href="#pause">Real or fake?</a>
-            <a href="#skills">Skills</a>
-            <a href="#work">Work</a>
-            <a href="#play">Play</a>
-            <a href="#climb">Climb</a>
-            <a href="#about">About</a>
-            <a href="#voice">Intro</a>
-            <a href="#cv">CV</a>
-            <a href="#contact">Contact</a>
-        </nav>
+        <div class="header-tools">
+            <button type="button" class="btn theme-btn" id="theme-btn" hidden>Dark mode</button>
+            <button type="button" class="btn menu-btn" id="menu-btn" aria-label="Jump to" aria-expanded="false"
+                aria-controls="site-nav" hidden>// jump_to <span aria-hidden="true">▾</span></button>
+            <nav id="site-nav" aria-label="Main">
+                <a href="#try">Try it</a>
+                <a href="#build">How I build</a>
+                <a href="#pause">Real or fake?</a>
+                <a href="#skills">Skills</a>
+                <a href="#work">Work</a>
+                <a href="#play">Play</a>
+                <a href="#climb">Climb</a>
+                <a href="#about">About</a>
+                <a href="#voice">Intro</a>
+                <a href="#cv">CV</a>
+                <a href="#contact">Contact</a>
+            </nav>
     </header>
 
     <main>
@@ -699,6 +704,7 @@
         <script src="js/bug.js"></script>
         <script src="js/climb.js"></script>
         <script src="js/menu.js"></script>
+        <script src="js/theme.js"></script>
         <script src="js/sketch.js"></script>
 
 </body>
