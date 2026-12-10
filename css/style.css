@@ -2068,6 +2068,23 @@ button.btn {
     background: #2F2A86;
 }
 
+.card video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 14px auto 8px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+}
+
+video::cue {
+    font-size: 0.9rem;
+    line-height: 1.3;
+    background: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+}
+
 
 /* Anything with the hidden attribute stays hidden, even buttons with their own display */
 [hidden] {
