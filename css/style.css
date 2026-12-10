@@ -101,6 +101,7 @@ header {
 }
 
 header>a {
+    padding-left: 14px;
     font-weight: 700;
     text-decoration: none;
     text-shadow:
