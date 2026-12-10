@@ -78,10 +78,9 @@
     var otherEl = document.getElementById("other");
     var textEl = document.getElementById("proof-text");
     var linksEl = document.getElementById("proof-links");
-    var clearBtn = document.getElementById("clear-filter");
     var cards = Array.prototype.slice.call(document.querySelectorAll("#work [data-project]"));
 
-    if (!groupsEl || !soonEl || !otherEl || !textEl || !linksEl || !clearBtn) {
+    if (!groupsEl || !soonEl || !otherEl || !textEl || !linksEl) {
         return;
     }
 
@@ -108,10 +107,10 @@
         });
 
         linksEl.textContent = "";
-        clearBtn.hidden = current === "";
+
 
         if (current === "") {
-            textEl.textContent = "👆 Tap a skill to see the projects that use it.";
+            textEl.textContent = "👆 Tap a skill to see the projects that use it. Tap it again to show all.";
             return;
         }
 
@@ -178,14 +177,6 @@
     addPills(soon, soonEl);
     addPills(other, otherEl);
 
-    // Clearing hides the button that had focus, so send focus back to the skill
-    clearBtn.addEventListener("click", function () {
-        current = "";
-        update();
-        if (lastButton) {
-            lastButton.focus();
-        }
-    });
 
     update();
 }());
