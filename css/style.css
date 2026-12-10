@@ -450,6 +450,90 @@ button.btn {
     margin: 0 0 8px;
 }
 
+/* Animated sketches in the project cards */
+.sketch {
+    margin: 12px 0;
+}
+
+.sketch-stage {
+    min-height: 190px;
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--off);
+}
+
+.sketch-step {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 0.8rem;
+}
+
+.sketch-title {
+    margin: 0 0 10px;
+    font-weight: 800;
+}
+
+.sketch-line {
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    font-size: 0.92rem;
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.sketch-line.in {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.sketch-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.sketch-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.sketch-dot {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 2px solid var(--violet);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.sketch-dot[aria-current="true"] {
+    background: var(--violet);
+}
+
+.sketch .sketch-toggle {
+    margin: 0;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+}
+
+.sketch-caption {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sketch-line {
+        transition: none;
+    }
+}
+
 @media (min-width: 800px) {
     .work-grid {
         grid-template-columns: repeat(2, 1fr);
