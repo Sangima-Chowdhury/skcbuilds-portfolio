@@ -1,4 +1,4 @@
-/* build.js: How I build. Tap a part of WithMe, break it, see how I planned for it. */
+/*How I build. Tap a part of WithMe, break it, see how I planned for it. */
 (function () {
     "use strict";
 
@@ -47,7 +47,8 @@
     var linkEl = document.getElementById("d-link");
     var tallyEl = document.getElementById("tally");
 
-    if (nodes.length === 0 || !emptyEl || !bodyEl || !titleEl || !whatEl || !riskEl || !fixEl || !fixRow || !breakBtn || !linkEl || !tallyEl) {
+    if (nodes.length === 0 || !emptyEl || !bodyEl ||
+        !titleEl || !whatEl || !riskEl || !fixEl || !fixRow || !breakBtn || !linkEl || !tallyEl) {
         return;
     }
 
@@ -66,7 +67,8 @@
         current = id;
 
         nodes.forEach(function (node) {
-            node.setAttribute("aria-pressed", node.getAttribute("data-id") === id ? "true" : "false");
+            node.setAttribute
+                ("aria-pressed", node.getAttribute("data-id") === id ? "true" : "false");
             node.classList.remove("broken");
         });
 
@@ -98,7 +100,8 @@
             done[id] = true;
             count += 1;
             breakBtn.disabled = false;
-            tallyEl.textContent = count === nodes.length ? "All " + nodes.length + " protected 🛡️" : "Protected: " + count + " of " + nodes.length;
+            tallyEl.textContent = count === nodes.length ? "All "
+                + nodes.length + " protected 🛡️" : "Protected: " + count + " of " + nodes.length;
 
             if (current === id) {
                 show(id);
