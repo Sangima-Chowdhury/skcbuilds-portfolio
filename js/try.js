@@ -126,7 +126,8 @@
 
         if (basket.length === 0) {
             empty = document.createElement("li");
-            empty.textContent = "Your basket is empty. Add something first.";
+            empty.textContent =
+                "Your basket is empty. Add something first.";
             basketList.appendChild(empty);
             return;
         }
@@ -134,7 +135,10 @@
         basket.forEach(function (line) {
             var group = groups[line.name];
             if (!group) {
-                group = { emoji: line.emoji, name: line.name, qty: 0, total: 0 };
+                group = {
+                    emoji: line.emoji,
+                    name: line.name, qty: 0, total: 0
+                };
                 groups[line.name] = group;
             }
             group.qty += 1;
@@ -155,7 +159,7 @@
         });
     }
 
-    // Create a list item for a menu item, with the emoji, name, note, and price, and a button to add it to the basket. The button has an aria-label for screen readers.
+    // Create a list item for a menu item, with a button to add it to the basket
     function makeItem(item) {
         var row = document.createElement("li");
         var button = document.createElement("button");
@@ -167,7 +171,8 @@
 
         button.type = "button";
         button.className = "item";
-        button.setAttribute("aria-label", "Add " + item[1] + ", " + money(item[3]) + ", to basket");
+        button.setAttribute("aria-label", "Add "
+            + item[1] + ", " + money(item[3]) + ", to basket");
 
         emoji.setAttribute("aria-hidden", "true");
         emoji.textContent = item[0];
@@ -196,7 +201,7 @@
         return row;
     }
 
-    // Show the selected screen and update the tabs to indicate which one is current
+    // Show the selected screen and update the tabs to indicate which 1 is current
     function go(name) {
         Array.prototype.forEach.call(screens, function (screen) {
             screen.hidden = screen.getAttribute("data-screen") !== name;
@@ -220,7 +225,8 @@
     // Make the phone match the owner's choices: promo banner and the first item sold out
     function applyOwner() {
         promoEl.hidden = !promoOn;
-        [list.querySelector(".item"), menuList.querySelector(".item")].forEach(function (el) {
+        [list.querySelector(".item"),
+        menuList.querySelector(".item")].forEach(function (el) {
             if (el) {
                 el.classList.toggle("soldout", soldOn);
                 el.disabled = soldOn;
@@ -233,8 +239,10 @@
 
     // Render the phone with the selected shop and colour, and update the list of items and menu
     function render() {
-        var kind = document.querySelector('input[name="kind"]:checked').value;
-        var colour = document.querySelector('input[name="colour"]:checked').value;
+        var kind = document.querySelector
+            ('input[name="kind"]:checked').value;
+        var colour = document.querySelector
+            ('input[name="colour"]:checked').value;
         var shop = shops[kind];
 
         phone.style.setProperty("--brand", colour);
@@ -271,15 +279,16 @@
     });
 
     // Surprise me: pick a random shop and a random colour, then redraw the phone
-    document.getElementById("surprise").addEventListener("click", function () {
-        var kinds = document.querySelectorAll('input[name="kind"]');
-        var colours = document.querySelectorAll('input[name="colour"]');
+    document.getElementById
+        ("surprise").addEventListener("click", function () {
+            var kinds = document.querySelectorAll('input[name="kind"]');
+            var colours = document.querySelectorAll('input[name="colour"]');
 
-        kinds[Math.floor(Math.random() * kinds.length)].checked = true;
-        colours[Math.floor(Math.random() * colours.length)].checked = true;
+            kinds[Math.floor(Math.random() * kinds.length)].checked = true;
+            colours[Math.floor(Math.random() * colours.length)].checked = true;
 
-        render();
-    });
+            render();
+        });
 
     // Add event listeners to the tabs to call go() when they are clicked
     Array.prototype.forEach.call(tabs, function (tab) {
@@ -288,9 +297,10 @@
         });
     });
 
-    document.getElementById("ph-callbtn").addEventListener("click", function () {
-        callMsg.textContent = "Calling... this is a demo, nothing is dialled.";
-    });
+    document.getElementById("ph-callbtn").addEventListener
+        ("click", function () {
+            callMsg.textContent = "Calling... this is a demo, nothing is dialled.";
+        });
 
     document.getElementById("ph-dirbtn").addEventListener("click", function () {
         dirMsg.textContent = "Opening maps... this is a demo.";
@@ -300,7 +310,7 @@
         go("basket");
     });
 
-    // Add an event listener to the pay button to clear the basket and show a confirmation message
+    // Add an event listener on pay button to clear the basket and show a confirm message
     document.getElementById("ph-pay").addEventListener("click", function () {
         var sum;
 
@@ -313,7 +323,8 @@
         basket = [];
         updateTotals();
         drawBasket();
-        payMsg.textContent = "✅ Order confirmed (" + money(sum) + "). Demo only: no payment was taken and nothing was sent.";
+        payMsg.textContent = "✅ Order confirmed (" + money(sum)
+            + "). Demo only: no payment was taken and nothing was sent.";
     });
 
     promoBtn.addEventListener("click", function () {
