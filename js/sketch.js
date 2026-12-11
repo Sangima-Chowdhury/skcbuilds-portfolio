@@ -1,4 +1,4 @@
-/* sketch.js: looping animated sketches in the project cards. Each one shows how a project works, step by step. */
+/* sketch.js: looping animated sketches in the project cards. Each one shows how a project works, by step */
 (function () {
     "use strict";
 
@@ -13,7 +13,8 @@
                 },
                 {
                     title: "The agent researches the company",
-                    lines: ["Claude picks the tools, step by step", "Searches the company and flags red flags"]
+                    lines: ["Claude picks the tools, step by step",
+                        "Searches the company and flags red flags"]
                 },
                 {
                     title: "It scores how well your CV fits",
@@ -42,7 +43,8 @@
                 },
                 {
                     title: "Staff ask in plain English",
-                    lines: ["Example question: which campaigns need review?", "A person makes the final decision"]
+                    lines: ["Example question: which campaigns need review?",
+                        "A person makes the final decision"]
                 }
             ]
         },
@@ -90,8 +92,10 @@
         }
     };
 
-    var reduce = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    var holders = Array.prototype.slice.call(document.querySelectorAll("[data-sketch]"));
+    var reduce = Boolean(window.matchMedia && window.matchMedia
+        ("(prefers-reduced-motion: reduce)").matches);
+    var holders = Array.prototype.slice.call
+        (document.querySelectorAll("[data-sketch]"));
 
     // Build one sketch inside its holder
     function build(holder) {
@@ -165,7 +169,8 @@
 
         holder.className = "sketch";
         holder.setAttribute("role", "group");
-        holder.setAttribute("aria-label", "Animated sketch of how " + data.name + " works");
+        holder.setAttribute("aria-label",
+            "Animated sketch of how " + data.name + " works");
 
         stage.className = "sketch-stage";
         stepEl.className = "sketch-step";
@@ -174,7 +179,8 @@
         bar.className = "sketch-bar";
         dotsEl.className = "sketch-dots";
         caption.className = "muted sketch-caption";
-        caption.textContent = "Animated sketch of how " + data.name + " works. The example content is made up.";
+        caption.textContent = "Animated sketch of how "
+            + data.name + " works. The example content is made up.";
 
         data.steps.forEach(function (ignore, n) {
             var dot = document.createElement("button");
