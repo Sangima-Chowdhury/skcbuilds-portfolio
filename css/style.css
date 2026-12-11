@@ -2112,13 +2112,14 @@ video::cue {
     box-shadow: 0 0 22px rgba(255, 92, 200, 0.55), 0 0 60px rgba(255, 92, 200, 0.25);
 }
 
-[data-theme="dark"] footer a {
+[data-theme="dark"] .socials a,
+[data-theme="dark"] .owner {
     border-color: var(--pink);
-    box-shadow: 0 0 12px rgba(255, 92, 200, 0.45), 0 0 28px rgba(255, 92, 200, 0.2);
+    box-shadow: 0 0 14px rgba(255, 92, 200, 0.45), 0 0 34px rgba(255, 92, 200, 0.2);
 }
 
-[data-theme="dark"] footer a:hover {
-    box-shadow: 0 0 18px rgba(255, 92, 200, 0.75), 0 0 40px rgba(255, 92, 200, 0.35);
+[data-theme="dark"] .socials a:hover {
+    box-shadow: 0 0 20px rgba(255, 92, 200, 0.75), 0 0 44px rgba(255, 92, 200, 0.35);
 }
 
 
