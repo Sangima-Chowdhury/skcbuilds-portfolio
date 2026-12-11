@@ -95,8 +95,10 @@
     var scoreEl = document.getElementById("rf-score");
     var againBtn = document.getElementById("rf-again");
 
-    if (!progEl || !cardEl || !srcEl || !emojiEl || !textEl || !subEl || !btnsEl || !realBtn || !fakeBtn ||
-        !ansEl || !verdictEl || !flagsEl || !tipEl || !nextBtn || !endEl || !scoreEl || !againBtn) {
+    if (!progEl || !cardEl || !srcEl || !emojiEl || !textEl
+        || !subEl || !btnsEl || !realBtn || !fakeBtn ||
+        !ansEl || !verdictEl || !flagsEl || !tipEl || !nextBtn || !endEl
+        || !scoreEl || !againBtn) {
         return;
     }
 
@@ -131,7 +133,8 @@
             correct += 1;
         }
         ansEl.className = good ? "rf-ans ok" : "rf-ans no";
-        verdictEl.textContent = (good ? "Well spotted. " : "Not quite. ") + "This one is " + (card.fake ? "FAKE." : "REAL.");
+        verdictEl.textContent = (good ? "Well spotted. " : "Not quite. ")
+            + "This one is " + (card.fake ? "FAKE." : "REAL.");
         flagsEl.textContent = "";
 
         card.flags.forEach(function (flag) {
@@ -159,7 +162,8 @@
         btnsEl.hidden = true;
         endEl.hidden = false;
         progEl.textContent = "";
-        scoreEl.textContent = "You got " + correct + " of " + cards.length + ". Three habits keep you safe:";
+        scoreEl.textContent = "You got " + correct
+            + " of " + cards.length + ". Three habits keep you safe:";
         againBtn.focus();
     }
 
