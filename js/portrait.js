@@ -9,7 +9,8 @@
     if (!photo || !canvas || !toggle) {
         return;
     }
-    // Constants for the size of the canvas, the number of blocks in the pixelated version, and the radius of the sharp area around the pointer.
+    // Size of the canvas, number of blocks in the pixelated version,
+    // and the radius of the sharp area around the pointer.
     var SIZE = 640;
     var BLOCKS = 48;
     var RADIUS = 110;
@@ -52,12 +53,16 @@
     function showPixels(on) {
         canvas.hidden = !on;
         photo.hidden = on;
-        toggle.setAttribute("aria-pressed", on ? "false" : "true");
+        toggle.setAttribute("aria-pressed", (
+            on
+                ? "false"
+                : "true"
+        ));
         if (on) {
             drawPixelated();
         }
     }
-    // Show the pixelated version when the pointer moves over the canvas, and show the sharp version when it leaves.
+    // Show a sharp area around the pointer when it moves over the canvas.
     canvas.addEventListener("pointermove", function (event) {
         var p = pointerToCanvas(event);
         drawPixelated(p.x, p.y);
@@ -70,13 +75,18 @@
     canvas.addEventListener("pointercancel", function () {
         drawPixelated();
     });
-    // Move the sharp area with the arrow keys, and hide it when Escape is pressed.
+    // Move the sharp area with the arrow keys, hide it when Escape is pressed.
     function clamp(value) {
         return Math.max(0, Math.min(SIZE, value));
     }
 
     canvas.addEventListener("keydown", function (event) {
         var moved = true;
+
+        if (event.key === "Escape") {
+            drawPixelated();
+            return;
+        }
 
         if (event.key === "ArrowLeft") {
             keyX = clamp(keyX - STEP);
@@ -86,9 +96,6 @@
             keyY = clamp(keyY - STEP);
         } else if (event.key === "ArrowDown") {
             keyY = clamp(keyY + STEP);
-        } else if (event.key === "Escape") {
-            drawPixelated();
-            return;
         } else {
             moved = false;
         }
