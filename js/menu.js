@@ -40,7 +40,8 @@
 
     // Escape closes the menu and returns focus to the button
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        if (event.key === "Escape" && button.getAttribute
+            ("aria-expanded") === "true") {
             setOpen(false);
             button.focus();
         }
