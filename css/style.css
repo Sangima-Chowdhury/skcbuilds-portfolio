@@ -2091,6 +2091,36 @@ video::cue {
     max-height: 520px;
 }
 
+[data-theme="dark"] .sketch-stage {
+    background: #231D7A;
+    border: 2px solid var(--pink);
+    box-shadow: 0 0 18px rgba(255, 92, 200, 0.35);
+}
+
+[data-theme="dark"] .sketch-title {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .sketch-line {
+    background: #0B0A2A;
+    border-color: var(--pink);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .phone {
+    border-color: var(--pink);
+    box-shadow: 0 0 22px rgba(255, 92, 200, 0.55), 0 0 60px rgba(255, 92, 200, 0.25);
+}
+
+[data-theme="dark"] footer a {
+    border-color: var(--pink);
+    box-shadow: 0 0 12px rgba(255, 92, 200, 0.45), 0 0 28px rgba(255, 92, 200, 0.2);
+}
+
+[data-theme="dark"] footer a:hover {
+    box-shadow: 0 0 18px rgba(255, 92, 200, 0.75), 0 0 40px rgba(255, 92, 200, 0.35);
+}
+
 
 /* Anything with the hidden attribute stays hidden, even buttons with their own display */
 [hidden] {
