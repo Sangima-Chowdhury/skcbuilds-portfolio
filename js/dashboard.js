@@ -7,9 +7,18 @@
             title: "Nazrana: owner dashboard",
             flow: ["New", "Preparing", "Ready", "Done"],
             orders: [
-                { id: "#41", what: "2 curries and a naan", kind: "Takeaway", pay: "Paid by card (test mode)", step: 0 },
-                { id: "#42", what: "Family feast", kind: "Delivery", pay: "Paid by card (test mode)", step: 0 },
-                { id: "#43", what: "1 biryani", kind: "Takeaway", pay: "Paid by card (test mode)", step: 1 }
+                {
+                    id: "#41", what: "2 curries and a naan",
+                    kind: "Takeaway", pay: "Paid by card (test mode)", step: 0
+                },
+                {
+                    id: "#42", what: "Family feast",
+                    kind: "Delivery", pay: "Paid by card (test mode)", step: 0
+                },
+                {
+                    id: "#43", what: "1 biryani",
+                    kind: "Takeaway", pay: "Paid by card (test mode)", step: 1
+                }
             ],
             alert: "📧 An email alert arrives for every new paid order.",
             cur: "£",
@@ -26,9 +35,18 @@
             title: "Food and Chaos: owner dashboard",
             flow: ["New", "Payment checked", "Cooking", "On the way", "Delivered"],
             orders: [
-                { id: "#17", what: "Khichuri and beef", kind: "bKash", pay: "bKash: check the TrxID", step: 0 },
-                { id: "#18", what: "Biryani box", kind: "Cash on delivery", pay: "Cash on delivery", step: 0 },
-                { id: "#19", what: "Shingara x4", kind: "bKash", pay: "bKash: check the TrxID", step: 2 }
+                {
+                    id: "#17", what: "Khichuri and beef",
+                    kind: "bKash", pay: "bKash: check the TrxID", step: 0
+                },
+                {
+                    id: "#18", what: "Biryani box",
+                    kind: "Cash on delivery", pay: "Cash on delivery", step: 0
+                },
+                {
+                    id: "#19", what: "Shingara x4",
+                    kind: "bKash", pay: "bKash: check the TrxID", step: 2
+                }
             ],
             alert: "📱 Customers see the order status page update as you tap.",
             cur: "৳",
@@ -45,9 +63,18 @@
             title: "Ma Bakers: owner dashboard",
             flow: ["New", "Baking", "Ready to collect", "Collected"],
             orders: [
-                { id: "#08", what: "Birthday cake", kind: "Pick up Sat", pay: "Paid by card (test mode)", step: 0 },
-                { id: "#09", what: "Cupcake box x2", kind: "Pick up Fri", pay: "Paid by card (test mode)", step: 1 },
-                { id: "#10", what: "Sourdough loaf", kind: "Pick up today", pay: "Paid by card (test mode)", step: 0 }
+                {
+                    id: "#08", what: "Birthday cake",
+                    kind: "Pick up Sat", pay: "Paid by card (test mode)", step: 0
+                },
+                {
+                    id: "#09", what: "Cupcake box x2",
+                    kind: "Pick up Fri", pay: "Paid by card (test mode)", step: 1
+                },
+                {
+                    id: "#10", what: "Sourdough loaf",
+                    kind: "Pick up today", pay: "Paid by card (test mode)", step: 0
+                }
             ],
             alert: "📧 The customer gets an email confirmation for each order.",
             cur: "£",
@@ -121,7 +148,8 @@
         what.appendChild(make("small", "", shop.flow[order.step]));
         row.appendChild(what);
 
-        button = make("button", "btn", finished ? shop.flow[last] + " ✓" : "Mark: " + shop.flow[order.step + jump]);
+        button = make("button", "btn", finished ? shop.flow[last]
+            + " ✓" : "Mark: " + shop.flow[order.step + jump]);
         button.type = "button";
         button.disabled = finished;
         button.setAttribute("data-id", order.id);
@@ -134,7 +162,8 @@
         meta.appendChild(make("span", "chip", order.kind));
         verified = current === "foodandchaos" && order.kind === "bKash" && order.step >= 1;
         if (order.pay !== order.kind) {
-            meta.appendChild(make("span", verified ? "chip ok" : "chip", verified ? "bKash: verified" : order.pay));
+            meta.appendChild
+                (make("span", verified ? "chip ok" : "chip", verified ? "bKash: verified" : order.pay));
         }
         row.appendChild(meta);
 
@@ -157,7 +186,8 @@
 
         minus.type = "button";
         minus.setAttribute("data-id", "minus-" + item.n);
-        minus.setAttribute("aria-label", "Lower price of " + item.n + ", currently " + money(shop, item.p));
+        minus.setAttribute("aria-label", "Lower price of "
+            + item.n + ", currently " + money(shop, item.p));
         minus.addEventListener("click", function () {
             item.p = Math.max(shop.step, Math.round((item.p - shop.step) * 100) / 100);
             draw("minus-" + item.n);
@@ -165,7 +195,8 @@
 
         plus.type = "button";
         plus.setAttribute("data-id", "plus-" + item.n);
-        plus.setAttribute("aria-label", "Raise price of " + item.n + ", currently " + money(shop, item.p));
+        plus.setAttribute("aria-label", "Raise price of "
+            + item.n + ", currently " + money(shop, item.p));
         plus.addEventListener("click", function () {
             item.p = Math.round((item.p + shop.step) * 100) / 100;
             draw("plus-" + item.n);
@@ -187,7 +218,7 @@
         return row;
     }
 
-    // Redraw the title, tiles, orders and menu for the current tab, then put keyboard focus back
+    // Redraw the title, tiles, orders and menu for the current tab then put keyboard focus back
     function draw(focusId) {
         var shop = shops[current];
         var orders = state[current];
@@ -269,7 +300,8 @@
             }
             if (direction !== 0) {
                 event.preventDefault();
-                choose(tabs[(index + direction + tabs.length) % tabs.length].getAttribute("data-dash"), true);
+                choose(tabs[(index + direction
+                    + tabs.length) % tabs.length].getAttribute("data-dash"), true);
             }
         });
     });
@@ -291,7 +323,10 @@
     // Copy the orders so moving one along never changes the original data
     Object.keys(shops).forEach(function (key) {
         state[key] = shops[key].orders.map(function (order) {
-            return { id: order.id, what: order.what, kind: order.kind, pay: order.pay, step: order.step };
+            return {
+                id: order.id, what: order.what,
+                kind: order.kind, pay: order.pay, step: order.step
+            };
         });
         menus[key] = shops[key].menu.map(function (item) {
             return { n: item.n, p: item.p, off: false };
