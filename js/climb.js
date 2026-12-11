@@ -1,4 +1,4 @@
-/* climb.js: Logic Climb. Say if the expression is true or false to climb the mountain. */
+/* Logic Climb. Say if the expression is true or false to climb the mountain. */
 (function () {
     "use strict";
 
@@ -33,7 +33,8 @@
     var falseBtn = document.getElementById("ans-false");
     var newBtn = document.getElementById("climb-new");
 
-    if (!trackEl || !climberEl || !statusEl || !exprEl || !msgEl || !bestEl || !trueBtn || !falseBtn || !newBtn) {
+    if (!trackEl || !climberEl || !statusEl ||
+        !exprEl || !msgEl || !bestEl || !trueBtn || !falseBtn || !newBtn) {
         return;
     }
 
@@ -45,11 +46,10 @@
 
     // Put the questions in a random order (Fisher-Yates shuffle)
     function shuffle(list) {
-        var i;
         var j;
         var temp;
 
-        for (i = list.length - 1; i > 0; i -= 1) {
+        for (let i = list.length - 1; i > 0; i -= 1) {
             j = Math.floor(Math.random() * (i + 1));
             temp = list[i];
             list[i] = list[j];
@@ -60,10 +60,9 @@
 
     // Draw the rungs of the mountain, one loop instead of seven lines of HTML
     function buildRungs() {
-        var n;
         var bar;
 
-        for (n = 0; n <= TOP; n += 1) {
+        for (let n = 0; n <= TOP; n += 1) {
             bar = document.createElement("div");
             bar.className = "rung";
             bar.style.setProperty("--i", String(n));
@@ -78,13 +77,17 @@
         falseBtn.disabled = !active;
 
         if (active) {
-            statusEl.textContent = "Question " + (qi + 1) + " of " + TOTAL_Q + ". You are on rung " + rung + " of " + TOP + ".";
+            statusEl.textContent = "Question " + (qi + 1)
+                + " of " + TOTAL_Q + ". You are on rung "
+                + rung + " of " + TOP + ".";
         } else {
-            statusEl.textContent = "Finished. You ended on rung " + rung + " of " + TOP + ".";
+            statusEl.textContent = "Finished. You ended on rung "
+                + rung + " of " + TOP + ".";
         }
 
         if (best > 0) {
-            bestEl.textContent = "Your best this visit: rung " + best + " of " + TOP + ".";
+            bestEl.textContent = "Your best this visit: rung "
+                + best + " of " + TOP + ".";
         }
     }
 
@@ -108,8 +111,13 @@
         if (rung > best) {
             best = rung;
         }
-        exprEl.textContent = rung === TOP ? "Summit!" : "Game over";
-        msgEl.textContent = message + " Your score is " + rung + " out of " + TOP + ".";
+        exprEl.textContent = (
+            rung === TOP
+                ? "Summit!"
+                : "Game over"
+        );
+        msgEl.textContent = message + " Your score is "
+            + rung + " out of " + TOP + ".";
         render();
         newBtn.focus();
     }
@@ -128,7 +136,9 @@
             feedback = "Correct! You climb to rung " + rung + ".";
         } else {
             rung = Math.max(0, rung - 1);
-            feedback = "Not quite: it is " + (right ? "True" : "False") + ". You are on rung " + rung + ".";
+            feedback = "Not quite: it is "
+                + (right ? "True" : "False")
+                + ". You are on rung " + rung + ".";
         }
         qi += 1;
 
