@@ -1,4 +1,5 @@
-/* theme-init.js: puts the saved colour theme on the page before it paints, so there is no flash of the wrong colours. */
+/* theme-init.js: puts the saved colour theme on the page before it paints,
+   so there is no flash of the wrong colours. */
 (function () {
     "use strict";
 
