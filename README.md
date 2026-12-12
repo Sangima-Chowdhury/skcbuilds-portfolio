@@ -43,3 +43,61 @@ This site shows who I am and what I have built. It has my four main personal pro
 **Light theme first.** The light theme is the default because it looks clean and professional to employers. The dark theme has a pink glow for people who prefer it, and it remembers their choice.
 
 **How I designed it.** I tried drawing wireframes in Balsamiq, but I design better by building. I made the design in the browser and changed it many times until it felt right. The git history shows the changes. I am very particular about details and keep changing them until it is exactly what I wanted.
+
+## Features and page areas
+
+The site is one long page with sections. Each section is a page area, reached from the "jump to" menu at the top.
+
+| Page area | What it shows |
+| --- | --- |
+| Intro | Who I am, my skills, and my pixel portrait with a "Clear photo" button |
+| Try it | A phone mock-up where a shop owner picks a shop type and colour, plus template owner dashboards with made-up data |
+| How I build | An interactive diagram of WithMe where parts can be "broken" to show how each is protected |
+| Real or fake? | A game about judging made-up online messages |
+| Skills | Tappable skills that show the project that proves each one |
+| Work | Four projects (WithMe, RoleRadar, Mizan, BangLense), each with a demo video and a case study |
+| Play | Spot the bug and Logic Climb games |
+| About | Who I am and how I work |
+| Audio intro | A voice message from me, with a transcript |
+| CV and Contact | CV download, email, GitHub, LinkedIn and Instagram |
+
+**Media.** All four demo videos are real recordings of the live apps, sped up, with captions. The audio has a transcript. Nothing plays until the visitor presses play.
+
+**Shop owner dashboards.** The dashboards in "Try it" are templates with made-up data. The real dashboards are private. The site only links to the shops' public websites.
+
+## Testing
+
+### Validators
+
+| Check | Tool | Result |
+| --- | --- | --- |
+| HTML | W3C Markup Validator | No errors or warnings. Screenshot: `screenshots/html-validation.png` |
+| CSS | W3C CSS Validator (Jigsaw) | No errors. 12 warnings, all expected: the `system-ui` font, CSS variables that the validator cannot check, and a few same-colour hover styles. Screenshot: `screenshots/css-validation.png` |
+
+### JavaScript (JSLint)
+
+I checked all 12 JavaScript files with JSLint (browser option on). Only `theme-init.js` has no warnings (screenshot: `screenshots/jslint-theme-init.png`). The other files have style warnings only, such as long lines, the order of object properties and how conditional expressions are written. None of them are bugs, and I tested each feature by hand. I fixed some warnings, but I did not rewrite all of my files to JSLint's style.
+
+### Design sketches
+
+I drew my first layouts by hand. I am not confident at drawing, so for one of them I asked ChatGPT to make a more polished version of my own drawing. I then built the page in the browser and kept changing it.
+
+**Deciding the colour.** This picture combines generated and hand-drawn parts. I used it to decide on my colour.
+
+![Colour decision board, generated and hand-drawn parts combined](documents/design/colour-decision-board.png)
+
+**Hero (top of the page), hand-drawn.** My notes ask whether there are too many buttons, and show where the pixels "come off" the portrait.
+
+![Hand-drawn sketch of the hero](documents/design/sketch-hero.png)
+
+**Try it, hand-drawn.** The "Tap your shop. See your website." section, with the "run a promo" and "sold out" switches.
+
+![Hand-drawn sketch of the Try it section](documents/design/sketch-try-it.png)
+
+**Work, hand-drawn.** The four project cards, with a note to speed up the video and a question about stacking on mobile.
+
+![Hand-drawn sketch of the Work section](documents/design/sketch-work.png)
+
+**First hello, polished by ChatGPT.** I gave ChatGPT my hand-drawn hero sketch and it made this more polished version, so I could see the idea more clearly. I built the page myself and changed it many times.
+
+![Polished first-page sketch made by ChatGPT from my hand-drawn hero](documents/design/sketch-first-hello-chatgpt.png)
