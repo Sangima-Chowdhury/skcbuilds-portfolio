@@ -36,7 +36,7 @@ This site shows who I am and what I have built. It has my four main personal pro
 
 ## Design decisions and why
 
-**Research.** I looked at many portfolio websites for ideas, then chose to make mine my own. I wanted a futuristic and feminine look because that is how I see myself and my work. I wanted to show how passionate I am about my tech career by showcasing my work on the website.
+**Research.** I looked at many portfolio websites for ideas, then chose to design my own. I wanted a futuristic and feminine look because that is how I see myself and my work. I wanted to show how passionate I am about my tech career by showcasing my work on the website.
 
 **It is me.** I like pixels, so the portrait is pixelated and sharpens near the pointer. I like games, so the site has games (Spot the bug, Logic Climb and Real or fake?). Everything on the site is something I enjoy and something I have built. The aim is that someone sees it once, remembers it, and wants to work with me.
 
