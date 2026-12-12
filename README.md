@@ -98,6 +98,6 @@ I drew my first layouts by hand. I am not confident at drawing, so for one of th
 
 ![Hand-drawn sketch of the Work section](documents/design/sketch-work.png)
 
-**First hello, polished by ChatGPT.** I gave ChatGPT my hand-drawn hero sketch and it made this more polished version, so I could see the idea more clearly. I built the page myself and changed it many times.
+**First hello, polished by ChatGPT.** I gave ChatGPT my hand-drawn hero sketch and some specific prompts to achieve the vision I had in my head, then it made this more polished version, so I could see the idea more clearly. I built the page myself and changed it many times.
 
 ![Polished first-page sketch made by ChatGPT from my hand-drawn hero](documents/design/sketch-first-hello-chatgpt.png)
