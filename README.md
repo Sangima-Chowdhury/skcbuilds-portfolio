@@ -101,3 +101,32 @@ I drew my first layouts by hand. I am not confident at drawing, so for one of th
 **First hello, polished by ChatGPT.** I gave ChatGPT my hand-drawn hero sketch and it made this more polished version, so I could see the idea more clearly. I built the page myself and changed it many times.
 
 ![Polished first-page sketch made by ChatGPT from my hand-drawn hero](documents/design/sketch-first-hello-chatgpt.png)
+
+### Manual testing
+
+I tested all the way through development, not only at the end. After each small change I followed the same routine:
+
+1. Check the change locally in VS Code Live Server.
+2. Commit and push.
+3. Check the same thing on the deployed GitHub Pages site (https://sangima-chowdhury.github.io/skcbuilds-portfolio/), to make sure it matches what I saw locally.
+
+At the end I also tested the final version on my own server (https://skcbuilds.uk), and checked that it matches the development version. I used Safari and Chrome on my MacBook, and Safari on my iPhone. I wrote Pass or Fail for each test. Any Fail is explained in the Bugs section.
+
+| # | What I tested | What should happen | Local (Mac) | GitHub Pages (Mac) | GitHub Pages (iPhone) | skcbuilds.uk (Mac) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Open the site | The page loads with the light theme | | | | |
+| 2 | Press "Dark mode" | The page goes dark and the button changes | | | | |
+| 3 | Reload the page after choosing dark | The page stays dark | | | | |
+| 4 | "jump to" menu | Each item scrolls to the right section | | | | |
+| 5 | Pixel portrait | Pixels sharpen near the pointer or finger; "Clear photo" shows the full photo | | | | |
+| 6 | Pixel portrait with the keyboard | Arrow keys move the sharp area; Escape hides it | | | | |
+| 7 | Try it: pick a shop and a colour | The example shop changes | | | | |
+| 8 | Owner dashboard buttons | The dashboard templates change when I press the buttons | | | | |
+| 9 | "Break it" in How I build | The part shows how it is protected | | | | |
+| 10 | Real or fake? | I can answer, see a result and play again | | | | |
+| 11 | Each project video | It does not play on its own; it plays when I press play; captions show | | | | |
+| 12 | Audio intro | It does not play on its own; the transcript opens | | | | |
+| 13 | Spot the bug and Logic Climb | I can play a full round | | | | |
+| 14 | Download my CV | A PDF downloads and opens | | | | |
+| 15 | Email me and social links | Email opens a message; the other links open in a new tab | | | | |
+| 16 | Layout on a narrow phone | Nothing runs off the screen or overlaps | | | | |
