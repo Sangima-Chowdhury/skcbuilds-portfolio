@@ -8,15 +8,15 @@
             flow: ["New", "Preparing", "Ready", "Done"],
             orders: [
                 {
-                    id: "#41", what: "2 curries and a naan",
+                    id: "#41", what: "2 Curries and a Naan",
                     kind: "Takeaway", pay: "Paid by card (test mode)", step: 0
                 },
                 {
-                    id: "#42", what: "Family feast",
+                    id: "#42", what: "Family Feast",
                     kind: "Delivery", pay: "Paid by card (test mode)", step: 0
                 },
                 {
-                    id: "#43", what: "1 biryani",
+                    id: "#43", what: "1 Biryani",
                     kind: "Takeaway", pay: "Paid by card (test mode)", step: 1
                 }
             ],
