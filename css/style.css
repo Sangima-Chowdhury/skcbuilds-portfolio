@@ -2118,6 +2118,7 @@ video::cue {
 }
 
 [data-theme="dark"] .phone {
+    --on-accent: #FFFFFF;
     border-color: var(--pink);
     box-shadow: 0 0 22px rgba(255, 92, 200, 0.55), 0 0 60px rgba(255, 92, 200, 0.25);
 }
