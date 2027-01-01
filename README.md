@@ -124,24 +124,15 @@ I drew my first layouts by hand. I am not confident at drawing, so for one of th
 
 8. As a visitor, I want to choose a light or dark theme and decide when videos and audio play, so that I am comfortable using the site. *(Dark mode button, media controls)*
 
-## User stories
+### Screenshots for each user story
 
-**Small business owners**
-
-1. As a small business owner, I want to pick my kind of shop and a colour and see an example website, so that I can imagine what mine could look like. *(Try it section)*
-2. As a small business owner, I want to see that I would control my own website, such as running a promo or marking something as sold out, so that I don't have to pay a developer for every small change. *(Owner dashboard templates in Try it)*
-3. As a small business owner, I want to see real shops I have worked with and an easy way to contact the developer, so that I feel safe asking for help. *(Owner dashboard templates, Work with me)*
-
-**Employers and recruiters**
-
-4. As a recruiter, I want to see her skills with a project that proves each one, so that I can check them quickly. *(Skills section)*
-5. As an employer, I want to watch a demo video and read a short case study for each project, so that I can judge the quality of her work without installing anything. *(Work section)*
-6. As an employer, I want to download her CV, so that I can keep it and share it with my team. *(CV section)*
-
-**Collaborators and brands**
-
-7. As a collaborator, I want to see who she is and how she thinks, through the About section, the games and a short voice message, so that I remember her and want to work together. *(About, Play and Hear my intro sections)*
-
-**Every visitor**
-
-8. As a visitor, I want to choose a light or dark theme and decide when videos and audio play, so that I am comfortable using the site. *(Dark mode button, media controls)*
+| Story | What it shows | Screenshot |
+| --- | --- | --- |
+| 1 | A shop owner picks their shop and colour and sees an example of their own website | ![Try it shop picker](screenshots/story-1-try-it-shop-picker.png) |
+| 2 | A template dashboard where the owner can change orders, prices and sold out items without calling me | ![Owner dashboard](screenshots/story-2-owner-dashboard.png) |
+| 3 | Real shops I have worked with, including my sister's, and how to contact me | ![Real shops and contact](screenshots/story-3-real-shops-contact.png) |
+| 4 | Tap a skill and it shows which projects I used it in | ![Skills section](screenshots/story-4-skills.png) |
+| 5 | My WithMe demo video, with the story behind it underneath | ![Demo video and case study](screenshots/story-5-demo-and-case-study.png) |
+| 6 | One button to download my CV | ![CV section](screenshots/story-6-cv-download.png) |
+| 7 | A bit about me and how I learn | ![About section](screenshots/story-7-about.png) |
+| 8 | The same page in light and dark mode | ![Light and dark theme](screenshots/story-8-theme.png) |
