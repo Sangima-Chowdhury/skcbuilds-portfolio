@@ -78,6 +78,47 @@ The site is one long page with sections. Each section is a page area, reached fr
 
 I checked all 12 JavaScript files with JSLint (browser option on). Only `theme-init.js` has no warnings (screenshot: `screenshots/jslint-theme-init.png`). The other files have style warnings only, such as long lines, the order of object properties and how conditional expressions are written. None of them are bugs, and I tested each feature by hand. I fixed some warnings, but I did not rewrite all of my files to JSLint's style.
 
+### Manual testing
+
+I tested all the way through development, not only at the end. After each small change I followed the same routine:
+
+1. Check the change on my Mac in VS Code Live Server.
+2. Commit and push.
+3. Check it again on the deployed site, to make sure it matches what I saw locally.
+
+I used Safari and Chrome on my MacBook, and Safari on my iPhone. These are the results for the final version:
+
+| # | What I tested | What should happen | Local (Mac) | skcbuilds.uk (Mac) | skcbuilds.uk (iPhone) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Open the site | The page loads with the light theme | Pass | Pass | Pass |
+| 2 | Press "Dark mode" | The page goes dark and the button changes | Pass | Pass | Pass |
+| 3 | Reload after choosing dark | The page stays dark | Pass | Pass | Pass |
+| 4 | "jump to" menu | Each item goes to the right section | Pass | Pass | Pass |
+| 5 | Pixel portrait | Pixels sharpen near the pointer or finger, and "Clear photo" shows the full photo | Pass | Pass | Pass |
+| 6 | Pixel portrait with the keyboard | Arrow keys move the sharp area and Escape hides it | Pass | Pass | No keyboard |
+| 7 | Try it: pick a shop and a colour | The example shop changes | Pass | Pass | Pass |
+| 8 | Owner dashboard buttons | The template changes when I press the buttons | Pass | Pass | Pass |
+| 9 | "Break it" in How I build | The part shows how it is protected | Pass | Pass | Pass |
+| 10 | Real or fake? | I can answer, see a result and play again | Pass | Pass | Pass |
+| 11 | Each project video | It plays only when I press play, and captions show | Pass | Pass | Pass |
+| 12 | Audio intro | It plays only when I press play, and the transcript opens | Pass | Pass | Pass |
+| 13 | Spot the bug and Logic Climb | I can play a full round | Pass | Pass | Pass |
+| 14 | Download my CV | A PDF downloads and opens | Pass | Pass | Pass |
+| 15 | Email and social links | Email opens a message, and the other links open in a new tab | Pass | Pass | Pass |
+| 16 | Layout | Nothing runs off the screen or overlaps | Pass | Pass | Pass |
+
+### How it looks on a phone
+
+These pictures show the site at phone size (390 pixels wide) in Chrome.
+
+| Top of the page | Portrait | Menu | Try it |
+| --- | --- | --- | --- |
+| <img src="screenshots/mobile-hero.png" alt="Top of the page at phone size" width="170"> | <img src="screenshots/mobile-portrait.png" alt="Pixel portrait at phone size" width="170"> | <img src="screenshots/mobile-menu.png" alt="Menu open at phone size" width="170"> | <img src="screenshots/mobile-try-it.png" alt="Try it at phone size" width="170"> |
+
+**Dark mode**
+
+<img src="screenshots/mobile-dark.png" alt="Top of the page and About section in dark mode at phone size" width="420">
+
 ### Design sketches
 
 I drew my first layouts by hand. I am not confident at drawing, so for one of them I asked ChatGPT to make a more polished version of my own drawing. I then built the page in the browser and kept changing it.
