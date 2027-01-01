@@ -3,6 +3,8 @@
 (function () {
     "use strict";
 
+    document.documentElement.classList.add("js");
+
     try {
         if (localStorage.getItem("skc-theme") === "dark") {
             document.documentElement.setAttribute("data-theme", "dark");

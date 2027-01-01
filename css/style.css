@@ -124,6 +124,16 @@ nav {
     font-size: 0.95rem;
 }
 
+/* Hide the links until the menu is ready, so the page does not jump while it loads */
+.js nav:not(.dropdown) {
+    display: none;
+}
+
+.js header {
+    min-height: 62px;
+}
+
+
 /* With JavaScript the links become a dropdown panel under the Menu button */
 nav.dropdown {
     position: absolute;
