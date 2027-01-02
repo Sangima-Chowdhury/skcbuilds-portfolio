@@ -119,6 +119,33 @@ These pictures show the site at phone size (390 pixels wide) in Chrome.
 
 <img src="screenshots/mobile-dark.png" alt="Top of the page and About section in dark mode at phone size" width="420">
 
+### Lighthouse
+
+I ran Lighthouse in Chrome DevTools on https://skcbuilds.uk, on the mobile and desktop settings. My first desktop run gave 88 for performance, because the page moved while it loaded. I fixed that and ran it again.
+
+| Category | Mobile before | Mobile after | Desktop before | Desktop after |
+| --- | --- | --- | --- | --- |
+| Performance | 93 | 100 | 88 | 100 |
+| Accessibility | 96 | 96 | 96 | 96 |
+| Best practices | 100 | 100 | 100 | 100 |
+| SEO | 100 | 100 | 100 | 100 |
+
+| | Before the fix | After the fix |
+| --- | --- | --- |
+| Mobile | <img src="screenshots/lighthouse-mobile-before.png" alt="Lighthouse mobile scores before the fix" width="300"> | <img src="screenshots/lighthouse-mobile-after.png" alt="Lighthouse mobile scores after the fix" width="300"> |
+| Desktop | <img src="screenshots/lighthouse-desktop-before.png" alt="Lighthouse desktop scores before the fix" width="300"> | <img src="screenshots/lighthouse-desktop-after.png" alt="Lighthouse desktop scores after the fix" width="300"> |
+
+### Colour contrast
+
+Text needs enough contrast so that everyone can read it. The WCAG AA guideline asks for at least 4.5 to 1 for normal text. These are my main text colours on the card background:
+
+| Text colour | Light theme | Dark theme |
+| --- | --- | --- |
+| Main text | 17.6 to 1 | 15.2 to 1 |
+| Muted text | 8.1 to 1 | 8.9 to 1 |
+| Pink | 5.8 to 1 | 6.2 to 1 |
+| Violet (light blue in the dark theme) | 7.1 to 1 | 11.6 to 1 |
+
 ### Design sketches
 
 I drew my first layouts by hand. I am not confident at drawing, so for one of them I asked ChatGPT to make a more polished version of my own drawing. I then built the page in the browser and kept changing it.
